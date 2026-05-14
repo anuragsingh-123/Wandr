@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>WANDR - Packing List</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Epilogue:wght@400;700&amp;family=Manrope:wght@300;400;600&amp;family=Space+Grotesk:wght@400;700&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Icons -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-tertiary-fixed": "#001e2c",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#007da8",
+                        "tertiary": "#006386",
+                        "on-primary-fixed": "#3f0300",
+                        "on-tertiary-fixed-variant": "#004c68",
+                        "outline": "#8f706a",
+                        "surface-dim": "#dcdad6",
+                        "primary-fixed": "#ffdad4",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#5b403b",
+                        "on-background": "#1c1c1a",
+                        "secondary": "#775a00",
+                        "surface-variant": "#e5e2de",
+                        "surface-container": "#f0ede9",
+                        "inverse-primary": "#ffb4a6",
+                        "primary-fixed-dim": "#ffb4a6",
+                        "on-secondary-fixed-variant": "#5a4400",
+                        "inverse-on-surface": "#f3f0ec",
+                        "surface-container-low": "#f6f3ef",
+                        "primary-container": "#d83922",
+                        "secondary-container": "#fccb4a",
+                        "on-secondary-container": "#715600",
+                        "inverse-surface": "#31302e",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#f0c040",
+                        "surface-container-highest": "#e5e2de",
+                        "on-tertiary-container": "#fbfcff",
+                        "on-primary-fixed-variant": "#900e00",
+                        "surface-bright": "#fcf9f5",
+                        "outline-variant": "#e4beb7",
+                        "on-surface": "#1c1c1a",
+                        "surface-tint": "#b7210c",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#251a00",
+                        "on-primary-container": "#fffbff",
+                        "secondary-fixed": "#ffdf97",
+                        "background": "#fcf9f5",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#ebe8e4",
+                        "surface": "#fcf9f5",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#b41f09",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#79d1ff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#c3e8ff"
+                    },
+                    fontFamily: {
+                        "headline": ["Epilogue"],
+                        "body": ["Manrope"],
+                        "label": ["Space Grotesk"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Custom Checkbox Style */
+        .custom-checkbox input:checked~.checkmark {
+            background-color: transparent;
+            border-color: #b41f09;
+        }
+
+        .custom-checkbox .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+            left: 6px;
+            top: 2px;
+            width: 5px;
+            height: 10px;
+            border: solid #b41f09;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .custom-checkbox input:checked~.checkmark:after {
+            display: block;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+    <!-- TopAppBar -->
+    <nav class="fixed top-0 w-full z-50 border-b border-outline-variant/20 bg-surface/80 backdrop-blur-xl">
+        <div class="flex justify-between items-center px-8 py-6 max-w-[1920px] mx-auto">
+            <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined cursor-pointer text-on-surface" data-icon="menu">menu</span>
+                <a href="index.html" class="text-2xl font-['Bebas_Neue'] uppercase tracking-tight text-on-surface">WANDR</a>
+            </div>
+            <div class="hidden md:flex items-center space-y-0 space-x-8">
+                <a class="font-label text-xs tracking-widest uppercase text-on-surface/70 hover:opacity-100 hover:scale-[1.02] transition-all duration-300"
+                    href="index.html">[ EXPLORE ]</a>
+                <a class="font-label text-xs tracking-widest uppercase text-primary font-bold border-b border-primary hover:opacity-100 hover:scale-[1.02] transition-all duration-300"
+                    href="explore.html">[ PLAN ]</a>
+                <a class="font-label text-xs tracking-widest uppercase text-on-surface/70 hover:opacity-100 hover:scale-[1.02] transition-all duration-300"
+                    href="deals.html">[ DEALS ]</a>
+                <a class="font-label text-xs tracking-widest uppercase text-on-surface/70 hover:opacity-100 hover:scale-[1.02] transition-all duration-300"
+                    href="journal.html">[ BLOG ]</a>
+            </div>
+            <a href="explore.html"
+                class="font-label text-xs tracking-widest uppercase bg-primary text-on-primary px-6 py-3 rounded-full hover:scale-[1.02] transition-transform duration-500 ease-out flex items-center">
+                Start Planning →
+            </a>
+        </div>
+    </nav>
+    <main class="pt-32 pb-24 px-8 max-w-[1440px] mx-auto">
+        <!-- Header Section -->
+        <header class="mb-16 md:mb-24 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+            <div class="max-w-2xl">
+                <p class="font-label text-sm tracking-[0.2em] text-on-surface-variant mb-4 uppercase">[ PACKING LIST ]
+                </p>
+                <h1
+                    class="text-6xl md:text-8xl font-['Bebas_Neue'] uppercase leading-[0.9] tracking-tighter text-on-surface">
+                    Essentials for <br />Your Trip
+                </h1>
+            </div>
+            <div class="flex flex-wrap gap-4">
+                <button
+                    class="px-8 py-4 border border-outline-variant rounded-full font-label text-xs tracking-widest uppercase hover:bg-surface-container-low transition-colors">
+                    Print List
+                </button>
+                <button
+                    class="px-8 py-4 border border-outline-variant rounded-full font-label text-xs tracking-widest uppercase hover:bg-surface-container-low transition-colors">
+                    Download PDF
+                </button>
+            </div>
+        </header>
+        <!-- Trip Type Selector -->
+        <section class="mb-16">
+            <div
+                class="bg-surface-container-low p-2 inline-flex flex-wrap rounded-full gap-2 border border-outline-variant/30">
+                <button
+                    class="px-8 py-3 rounded-full bg-primary text-on-primary font-label text-xs tracking-widest uppercase transition-all shadow-lg shadow-primary/10">Beach</button>
+                <button
+                    class="px-8 py-3 rounded-full hover:bg-surface-container font-label text-xs tracking-widest uppercase transition-all">Mountain</button>
+                <button
+                    class="px-8 py-3 rounded-full hover:bg-surface-container font-label text-xs tracking-widest uppercase transition-all">City</button>
+                <button
+                    class="px-8 py-3 rounded-full hover:bg-surface-container font-label text-xs tracking-widest uppercase transition-all">Business</button>
+            </div>
+        </section>
+        <!-- Main Layout: Bento Grid Style -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <!-- Left Column: Featured Imagery -->
+            <div class="lg:col-span-4 space-y-12">
+                <div class="aspect-[3/4] overflow-hidden bg-surface-container-high rounded-none relative">
+                    <img alt="aesthetic flat lay of premium travel leather accessories on parchment background"
+                        class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000"
+                        data-alt="flat lay of leather travel wallet, high-end sunglasses, and a vintage camera on a textured off-white surface with elegant shadows"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXg7EdwpPgG_sycw0CBfjmqjfSCRukI387H9nxGJerVEIg210gzBYy5iUO0AszNvg59rSqOutpY-y1yN8ORQ65Jf0oO2cTi9xW1bXLH7EczW3H2OKygizExqS4fvipoqYrHXE9sYWCKNjlJWs8lnpHdJdfjURPVH5E0jbmlQZnwoG3vRdY8cVURd5pgUnkEKubTzzm_e5sfw8_iMEeySEjXfq4-4dESywyXcs0kGgK0YO3OIDoVslGIoaabrdHleaMmrVKa0YJ9vUb" />
+                    <div class="absolute bottom-6 left-6 right-6">
+                        <span
+                            class="bg-primary/90 text-on-primary px-4 py-2 font-label text-[10px] tracking-widest uppercase inline-block">Pro
+                            Tip</span>
+                        <p class="mt-2 text-on-primary font-headline text-lg leading-tight">Pack versatile layers to
+                            maximize space in your carry-on.</p>
+                    </div>
+                </div>
+                <div class="p-8 border border-outline-variant rounded-none bg-surface-container-low">
+                    <h3 class="font-['Bebas_Neue'] text-3xl uppercase mb-4 tracking-tight">Weather Forecast</h3>
+                    <div class="flex items-center gap-6">
+                        <span class="material-symbols-outlined text-4xl text-primary" data-icon="sunny">sunny</span>
+                        <div>
+                            <p class="font-label text-[10px] tracking-widest uppercase opacity-60">Amalfi Coast, Italy
+                            </p>
+                            <p class="font-headline text-2xl font-bold">28°C / 82°F</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Column: The Checklist -->
+            <div class="lg:col-span-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
+                    <!-- Category: Clothing -->
+                    <div>
+                        <div class="flex items-baseline justify-between border-b border-outline-variant pb-2 mb-6">
+                            <h2 class="font-['Bebas_Neue'] text-4xl uppercase tracking-tighter">Clothing</h2>
+                            <span class="font-label text-[10px] opacity-40">04 ITEMS</span>
+                        </div>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-4 group">
+                                <label class="custom-checkbox relative flex items-center cursor-pointer">
+                                    <input class="sr-only peer" type="checkbox" />
+                                    <span
+                                        class="checkmark h-5 w-5 border border-outline-variant rounded-none inline-block relative transition-all peer-checked:border-primary"></span>
+                                    <span
+                                        class="ml-4 font-body text-sm tracking-wide text-on-surface-variant group-hover:text-primary transition-colors">Linen
+                                        shirts (x3)</span>
+                                </label>
+                            </li>
+                            <li class="flex items-center gap-4 group">
+                                <label class="custom-checkbox relative flex items-center cursor-pointer">
+                                    <input checked="" class="sr-only peer" type="checkbox" />
+                                    <span
+                                        class="checkmark h-5 w-5 border border-outline-variant rounded-none inline-block relative transition-all peer-checked:border-primary"></span>
+                                    <span
+                                        class="ml-4 font-body text-sm tracking-wide text-on-surface-variant group-hover:text-primary transition-colors">Swim
+                                        trunks</span>
+                                </label>
+                            </li>
+                            <li class="flex items-center gap-4 group">
+                                <label class="custom-checkbox relative flex items-center cursor-pointer">
+                                    <input class="sr-only peer" type="checkbox" />
+                                    <span
+                                        class="checkmark h-5 w-5 border border-outline-variant rounded-none inline-block relative transition-all peer-checked:border-primary"></span>
+                                    <span
+                                        class="ml-4 font-body text-sm tracking-wide text-on-surface-variant group-hover:text-primary transition-colors">Cotton
+                                        chinos</span>
+                                </label>
+                            </li>
+                            <li class="flex items-center gap-4 group">
+                                <label class="custom-checkbox relative flex items-center cursor-pointer">
+                                    <input class="sr-only peer" type="checkbox" />
+                                    <span
+                                        class="checkmark h-5 w-5 border border-outline-variant rounded-none inline-block relative transition-all peer-checked:border-primary"></span>
+                                    <span
+                                        class="ml-4 font-body text-sm tracking-wide text-on-surface-variant group-hover:text-primary transition-colors">Lightweight
+                                        blazer</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Category: Electronics -->
+                    <div>
+                        <div class="flex items-baseline justify-between border-b border-outline-variant pb-2 mb-6">
+                            <h2 class="font-['Bebas_Neue'] text-4xl uppercase tracking-tighter">Gear</h2>
+                            <span class="font-label text-[10px] opacity-40">03 ITEMS</span>
+                        </div>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-4 group">
+                                <label class="custom-checkbox relative flex items-center cursor-pointer">
+                                    <input checked="" class="sr-only peer" type="checkbox" />
+                                    <span
+                                        class="checkmark h-5 w-5 border border-outline-variant rounded-none inline-block relative transition-all peer-checked:border-primary"></span>
+                                    <span
+                                        class="ml-4 font-body text-sm tracking-wide text-on-surface-variant group-hover:text-primary transition-colors">Universal
+                                        adapter</span>
+                                </label>
+                            </li>
+                            <li class="flex items-center gap-4 group">
+                                <label class="custom-checkbox relative flex items-center cursor-pointer">
+                                    <input class="sr-only peer" type="checkbox" />
+                                    <span
+                                        class="checkmark h-5 w-5 border border-outline-variant rounded-none inline-block relative transition-all peer-checked:border-primary"></span>
+                                    <span
+                                        class="ml-4 font-body text-sm tracking-wide text-on-surface-variant group-hover:text-primary transition-colors">Noise
+                                        cancelling headphones</span>
+                                </label>
+                            </li>
+                            <li class="flex items-center gap-4 group">
+                                <label class="custom-checkbox relative flex items-center cursor-pointer">
+                                    <input class="sr-only peer" type="checkbox" />
+                                    <span
+                                        class="checkmark h-5 w-5 border border-outline-variant rounded-none inline-block relative transition-all peer-checked:border-primary"></span>
+                                    <span
+                                        class="ml-4 font-body text-sm tracking-wide text-on-surface-variant group-hover:text-primary transition-colors">Portable
+                                        power bank</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Category: Documents -->
+                    <div class="mt-8 md:mt-0">
+                        <div class="flex items-baseline justify-between border-b border-outline-variant pb-2 mb-6">
+                            <h2 class="font-['Bebas_Neue'] text-4xl uppercase tracking-tighter">Essentials</h2>
+                            <span class="font-label text-[10px] opacity-40">03 ITEMS</span>
+                        </div>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-4 group">
+                                <label class="custom-checkbox relative flex items-center cursor-pointer">
+                                    <input checked="" class="sr-only peer" type="checkbox" />
+                                    <span
+                                        class="checkmark h-5 w-5 border border-outline-variant rounded-none inline-block relative transition-all peer-checked:border-primary"></span>
+                                    <span
+                                        class="ml-4 font-body text-sm tracking-wide text-on-surface-variant group-hover:text-primary transition-colors">Digital
+                                        Passport copy</span>
+                                </label>
+                            </li>
+                            <li class="flex items-center gap-4 group">
+                                <label class="custom-checkbox relative flex items-center cursor-pointer">
+                                    <input checked="" class="sr-only peer" type="checkbox" />
+                                    <span
+                                        class="checkmark h-5 w-5 border border-outline-variant rounded-none inline-block relative transition-all peer-checked:border-primary"></span>
+                                    <span
+                                        class="ml-4 font-body text-sm tracking-wide text-on-surface-variant group-hover:text-primary transition-colors">Travel
+                                        Insurance PDF</span>
+                                </label>
+                            </li>
+                            <li class="flex items-center gap-4 group">
+                                <label class="custom-checkbox relative flex items-center cursor-pointer">
+                                    <input class="sr-only peer" type="checkbox" />
+                                    <span
+                                        class="checkmark h-5 w-5 border border-outline-variant rounded-none inline-block relative transition-all peer-checked:border-primary"></span>
+                                    <span
+                                        class="ml-4 font-body text-sm tracking-wide text-on-surface-variant group-hover:text-primary transition-colors">Hotel
+                                        confirmation codes</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Category: Toiletries -->
+                    <div class="mt-8 md:mt-0">
+                        <div class="flex items-baseline justify-between border-b border-outline-variant pb-2 mb-6">
+                            <h2 class="font-['Bebas_Neue'] text-4xl uppercase tracking-tighter">Grooming</h2>
+                            <span class="font-label text-[10px] opacity-40">02 ITEMS</span>
+                        </div>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-4 group">
+                                <label class="custom-checkbox relative flex items-center cursor-pointer">
+                                    <input class="sr-only peer" type="checkbox" />
+                                    <span
+                                        class="checkmark h-5 w-5 border border-outline-variant rounded-none inline-block relative transition-all peer-checked:border-primary"></span>
+                                    <span
+                                        class="ml-4 font-body text-sm tracking-wide text-on-surface-variant group-hover:text-primary transition-colors">SPF
+                                        50 Sunscreen</span>
+                                </label>
+                            </li>
+                            <li class="flex items-center gap-4 group">
+                                <label class="custom-checkbox relative flex items-center cursor-pointer">
+                                    <input class="sr-only peer" type="checkbox" />
+                                    <span
+                                        class="checkmark h-5 w-5 border border-outline-variant rounded-none inline-block relative transition-all peer-checked:border-primary"></span>
+                                    <span
+                                        class="ml-4 font-body text-sm tracking-wide text-on-surface-variant group-hover:text-primary transition-colors">Travel-size
+                                        apothecary kit</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Custom Add Item -->
+                <div class="mt-16 pt-12 border-t border-outline-variant/30">
+                    <label class="font-label text-[10px] tracking-[0.2em] uppercase opacity-60 block mb-4">Add custom
+                        item</label>
+                    <div class="flex gap-4">
+                        <input
+                            class="flex-grow bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary py-4 font-body transition-all"
+                            placeholder="e.g. Hiking boots" type="text" />
+                        <button
+                            class="px-8 py-4 bg-on-surface text-surface font-label text-xs tracking-widest uppercase hover:bg-primary transition-colors">Add
+                            to list</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-surface-container border-t border-outline-variant">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 px-12 py-24 max-w-[1920px] mx-auto">
+            <div class="space-y-8">
+                <h2 class="font-['Bebas_Neue'] text-3xl text-on-surface">WANDR</h2>
+                <p class="font-body text-sm leading-relaxed opacity-60">A travel monograph dedicated to the pursuit of
+                    the unknown and the documentation of the world's finest destinations.</p>
+            </div>
+            <div class="flex flex-col space-y-4">
+                <a class="font-label uppercase text-sm tracking-widest opacity-60 hover:opacity-100 hover:text-primary hover:underline underline-offset-4 transition-all duration-300"
+                    href="#">Archive</a>
+                <a class="font-label uppercase text-sm tracking-widest opacity-60 hover:opacity-100 hover:text-primary hover:underline underline-offset-4 transition-all duration-300"
+                    href="#">Journal</a>
+                <a class="font-label uppercase text-sm tracking-widest opacity-60 hover:opacity-100 hover:text-primary hover:underline underline-offset-4 transition-all duration-300"
+                    href="#">Contact</a>
+                <a class="font-label uppercase text-sm tracking-widest opacity-60 hover:opacity-100 hover:text-primary hover:underline underline-offset-4 transition-all duration-300"
+                    href="#">Terms</a>
+            </div>
+            <div class="flex flex-col justify-between items-end">
+                <div class="flex gap-6">
+                    <span class="material-symbols-outlined text-on-surface cursor-pointer hover:text-primary"
+                        data-icon="language">language</span>
+                    <span class="material-symbols-outlined text-on-surface cursor-pointer hover:text-primary"
+                        data-icon="share">share</span>
+                </div>
+                <p class="font-mono text-[10px] mt-12 opacity-40 uppercase">© 2024 WANDR TRAVEL MONOGRAPH — ALL RIGHTS
+                    RESERVED</p>
+            </div>
+        </div>
+    </footer>
+    <script src="wandr (1).js" defer></script>
+</body>
+
+</html>

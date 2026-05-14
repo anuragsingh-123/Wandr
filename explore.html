@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>WANDR — Trip Planner</title>
+    <!-- Typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Epilogue:wght@400;700&amp;family=Manrope:wght@300;400;600&amp;family=Space+Grotesk:wght@400;700&amp;family=DM+Sans:wght@300;400;700&amp;family=DM+Mono&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-tertiary-fixed": "#001e2c",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#007da8",
+                        "tertiary": "#006386",
+                        "on-primary-fixed": "#3f0300",
+                        "on-tertiary-fixed-variant": "#004c68",
+                        "outline": "#8f706a",
+                        "surface-dim": "#dcdad6",
+                        "primary-fixed": "#ffdad4",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#5b403b",
+                        "on-background": "#1c1c1a",
+                        "secondary": "#775a00",
+                        "surface-variant": "#e5e2de",
+                        "surface-container": "#f0ede9",
+                        "inverse-primary": "#ffb4a6",
+                        "primary-fixed-dim": "#ffb4a6",
+                        "on-secondary-fixed-variant": "#5a4400",
+                        "inverse-on-surface": "#f3f0ec",
+                        "surface-container-low": "#f6f3ef",
+                        "primary-container": "#d83922",
+                        "secondary-container": "#fccb4a",
+                        "on-secondary-container": "#715600",
+                        "inverse-surface": "#31302e",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#f0c040",
+                        "surface-container-highest": "#e5e2de",
+                        "on-tertiary-container": "#fbfcff",
+                        "on-primary-fixed-variant": "#900e00",
+                        "surface-bright": "#fcf9f5",
+                        "outline-variant": "#e4beb7",
+                        "on-surface": "#1c1c1a",
+                        "surface-tint": "#b7210c",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#251a00",
+                        "on-primary-container": "#fffbff",
+                        "secondary-fixed": "#ffdf97",
+                        "background": "#fcf9f5",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#ebe8e4",
+                        "surface": "#fcf9f5",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#b41f09",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#79d1ff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#c3e8ff"
+                    },
+                    fontFamily: {
+                        "headline": ["Bebas Neue"],
+                        "title": ["Epilogue"],
+                        "body": ["DM Sans"],
+                        "label": ["Space Grotesk"],
+                        "mono": ["DM Mono"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .slide-up {
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .brutal-border {
+            border-bottom: 1px solid rgba(228, 190, 183, 0.4);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background text-on-background font-body selection:bg-primary-container selection:text-white overflow-x-hidden">
+    <!-- TopAppBar -->
+    <nav
+        class="fixed top-0 w-full z-50 bg-[#fcf9f5]/80 backdrop-blur-xl border-b border-[#e4beb7]/20 flex justify-between items-center px-8 py-6 max-w-[1920px] mx-auto">
+        <div class="flex items-center gap-4">
+            <span class="material-symbols-outlined text-[#111111]" data-icon="menu">menu</span>
+            <a href="index.html" class="text-2xl font-headline uppercase tracking-tight text-[#111111]">WANDR</a>
+        </div>
+        <div class="hidden md:flex gap-8 items-center">
+            <a class="font-label text-xs tracking-widest uppercase text-[#E8452C] font-bold border-b border-[#E8452C]"
+                href="explore.html">[ PLAN ]</a>
+            <a class="font-label text-xs tracking-widest uppercase text-[#111111] opacity-70 hover:opacity-100 hover:scale-[1.02] transition-all duration-300"
+                href="index.html">[ EXPLORE ]</a>
+            <a class="font-label text-xs tracking-widest uppercase text-[#111111] opacity-70 hover:opacity-100 hover:scale-[1.02] transition-all duration-300"
+                href="deals.html">[ DEALS ]</a>
+            <a class="font-label text-xs tracking-widest uppercase text-[#111111] opacity-70 hover:opacity-100 hover:scale-[1.02] transition-all duration-300"
+                href="journal.html">[ BLOG ]</a>
+        </div>
+        <a href="explore.html"
+            class="font-label text-xs tracking-widest uppercase px-6 py-2 bg-primary-container text-white rounded-full hover:scale-[1.02] transition-transform duration-500 ease-out flex items-center">
+            Start Planning →
+        </a>
+    </nav>
+    <!-- Main Content -->
+    <main class="pt-28 pb-32 min-h-screen px-4 md:px-12 max-w-[1920px] mx-auto">
+        <!-- Hero Header Section -->
+        <header class="mb-12 text-center md:text-left slide-up">
+            <span class="font-label text-xs tracking-[0.2em] text-primary font-bold uppercase mb-2 block">[ TRIP PLANNER
+                ]</span>
+            <h1 class="text-6xl md:text-8xl font-headline uppercase leading-[0.9] tracking-tighter text-on-surface">
+                Build Your<br />Itinerary
+            </h1>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Mobile Top Panel / Desktop Left Panel: Selector -->
+            <aside class="lg:col-span-4 space-y-6 slide-up" style="animation-delay: 0.1s">
+                <div class="bg-surface-container-low p-8 border border-outline-variant rounded-none">
+                    <h2 class="font-label text-[10px] tracking-widest uppercase text-on-surface-variant mb-6">JOURNEY
+                        PARAMETERS</h2>
+                    <div class="space-y-8">
+                        <!-- Destination -->
+                        <div class="relative group">
+                            <label
+                                class="font-label text-[10px] tracking-widest uppercase text-primary mb-2 block">DESTINATION</label>
+                            <input
+                                id="explore-dest-input"
+                                class="w-full bg-transparent border-b border-outline-variant focus:border-primary outline-none py-2 text-xl font-title uppercase tracking-tight transition-colors"
+                                type="text" value="KYOTO, JAPAN" />
+                            <span class="material-symbols-outlined absolute right-0 bottom-2 text-outline-variant"
+                                data-icon="location_on">location_on</span>
+                        </div>
+                        <!-- Date Range -->
+                        <div class="relative group">
+                            <label
+                                class="font-label text-[10px] tracking-widest uppercase text-primary mb-2 block">DATES</label>
+                            <div class="flex items-center justify-between border-b border-outline-variant py-2">
+                                <span class="text-xl font-title uppercase tracking-tight">OCT 12 — OCT 19</span>
+                                <span class="material-symbols-outlined text-outline-variant"
+                                    data-icon="calendar_today">calendar_today</span>
+                            </div>
+                        </div>
+                        <!-- Travelers -->
+                        <div class="relative group">
+                            <label
+                                class="font-label text-[10px] tracking-widest uppercase text-primary mb-2 block">TRAVELERS</label>
+                            <div class="flex items-center gap-4 border-b border-outline-variant py-2">
+                                <span class="text-xl font-title uppercase tracking-tight">02 PERSONS</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="btn-refine-search"
+                        class="w-full mt-12 bg-on-surface text-surface py-4 font-label text-xs tracking-widest uppercase hover:bg-primary transition-colors duration-300">
+                        REFINE SEARCH
+                    </button>
+                </div>
+                <!-- Small Map Preview (Editorial Element) -->
+                <div
+                    class="hidden lg:block relative aspect-square grayscale contrast-125 border border-outline-variant overflow-hidden">
+                    <img class="object-cover w-full h-full opacity-40"
+                        data-alt="stylized black and white vintage map of Kyoto with minimalist topographical lines and high contrast"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXyc4UagqKH3fEfAAQvmD60V5immNFQnbOzjHxE6QgEwG2Avd4GHrXdu76TRO0nauWiHKjZ4aWuWCnM6kz1Y-8AleIxtGj0LVc6xmW-mVtk5gqi_z_1Zk7uqwa4lwM4RRhtsmIhEslWNUdIEbsP7lHiiZSi1lNqE7K5oUg0INCy51rKNDiEUd12Gp0ohCQ8eyIRkva7MM45h__KQld2tOO9DTtSYUe-1o9KthaivD9Is5V7WZuDvve7srvBD5x9iOrUpuoq4M3oF8D" />
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <div class="p-4 border border-on-surface bg-surface/80 backdrop-blur-sm">
+                            <span class="font-label text-[10px] tracking-widest text-on-surface">LOC: 35.0116° N</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+            <!-- Bottom Panel / Desktop Right Panel: Itinerary List -->
+            <section class="lg:col-span-8 space-y-12">
+                <div id="itinerary-container" class="space-y-12">
+                    <!-- Dynamic itinerary injected here by wandr.js -->
+                </div>
+                <!-- Add Activity Button -->
+                <button id="btn-append-activity"
+                    class="w-full py-8 border-2 border-dashed border-outline-variant flex flex-col items-center justify-center group hover:border-primary transition-colors">
+                    <span class="material-symbols-outlined text-outline-variant group-hover:text-primary mb-2 transition-colors">add_circle</span>
+                    <span class="font-label text-[10px] tracking-[0.3em] uppercase text-on-surface-variant">APPEND NEW CITY / ACTIVITY</span>
+                </button>
+            </section>
+        </div>
+    </main>
+    <!-- Fixed Bottom Bar: Cost Tracker -->
+    <div
+        class="fixed bottom-0 left-0 w-full bg-on-surface text-surface z-[60] px-8 py-6 md:py-8 border-t border-outline/20">
+        <div class="max-w-[1920px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-6">
+                <div class="flex flex-col">
+                    <span class="font-label text-[8px] tracking-[0.2em] opacity-60 uppercase">BUDGET HEALTH</span>
+                    <div class="flex gap-1 mt-1">
+                        <div class="w-8 h-1 bg-primary"></div>
+                        <div class="w-8 h-1 bg-primary"></div>
+                        <div class="w-8 h-1 bg-primary"></div>
+                        <div class="w-8 h-1 bg-surface/20"></div>
+                    </div>
+                </div>
+                <div class="h-8 w-px bg-surface/20"></div>
+                <div class="flex flex-col">
+                    <span class="font-label text-[8px] tracking-[0.2em] opacity-60 uppercase">CURRENCY: JPY/USD</span>
+                    <span class="font-mono text-sm">150.12 ↑</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-8">
+                <div class="text-right">
+                    <span class="font-label text-[10px] tracking-widest opacity-60 uppercase block">ESTIMATED
+                        EXPENDITURE</span>
+                    <span class="font-mono text-xl md:text-2xl font-bold tracking-tighter text-primary-container">[
+                        TOTAL EST. $1,240.00 ]</span>
+                </div>
+                <button
+                    class="bg-primary hover:bg-primary-container px-8 py-3 rounded-full text-white font-label text-xs tracking-widest uppercase transition-all shadow-lg">
+                    BOOK ALL
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- Footer -->
+    <footer
+        class="bg-[#f0ede9] dark:bg-[#0D0D0D] w-full rounded-none border-t border-[#e4beb7] grid grid-cols-1 md:grid-cols-3 gap-12 px-12 py-24 max-w-[1920px] mx-auto">
+        <div class="space-y-6">
+            <span class="font-headline text-3xl text-[#111111] dark:text-[#fcf9f5]">WANDR</span>
+            <p class="font-body text-sm leading-relaxed opacity-70">A digital monograph for the modern peripatetic.
+                Curating the world's most evocative architectural and cultural landscapes.</p>
+        </div>
+        <div class="flex flex-col space-y-4">
+            <span class="font-label text-xs tracking-[0.2em] font-bold">DIRECTORY</span>
+            <nav class="flex flex-col space-y-2">
+                <a class="font-label uppercase text-sm tracking-widest opacity-60 hover:opacity-100 hover:text-[#E8452C] transition-colors underline-offset-4 hover:underline"
+                    href="#">Archive</a>
+                <a class="font-label uppercase text-sm tracking-widest opacity-60 hover:opacity-100 hover:text-[#E8452C] transition-colors underline-offset-4 hover:underline"
+                    href="#">Journal</a>
+                <a class="font-label uppercase text-sm tracking-widest opacity-60 hover:opacity-100 hover:text-[#E8452C] transition-colors underline-offset-4 hover:underline"
+                    href="#">Contact</a>
+                <a class="font-label uppercase text-sm tracking-widest opacity-60 hover:opacity-100 hover:text-[#E8452C] transition-colors underline-offset-4 hover:underline"
+                    href="#">Terms</a>
+            </nav>
+        </div>
+        <div class="flex flex-col justify-between">
+            <div class="space-y-4">
+                <span class="font-label text-xs tracking-[0.2em] font-bold">DISPATCH</span>
+                <div class="flex border-b border-outline-variant py-2">
+                    <input class="bg-transparent outline-none w-full font-label text-[10px] tracking-widest"
+                        placeholder="EMAIL ADDRESS" type="email" />
+                    <button class="font-label text-[10px] tracking-widest uppercase text-primary">→</button>
+                </div>
+            </div>
+            <span class="font-mono text-[10px] opacity-40 mt-12 md:mt-0">© 2024 WANDR TRAVEL MONOGRAPH</span>
+        </div>
+    </footer>
+    <script src="wandr (1).js" defer></script>
+</body>
+
+</html>

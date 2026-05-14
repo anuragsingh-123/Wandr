@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>WANDR | Travel Monograph</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas_Neue&amp;family=Epilogue:wght@300;400;600&amp;family=Manrope:wght@300;400;600&amp;family=Space_Grotesk:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-fixed": "#001e2c",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#007da8",
+            "tertiary": "#006386",
+            "on-primary-fixed": "#3f0300",
+            "on-tertiary-fixed-variant": "#004c68",
+            "outline": "#8f706a",
+            "surface-dim": "#dcdad6",
+            "primary-fixed": "#ffdad4",
+            "on-primary": "#ffffff",
+            "on-surface-variant": "#5b403b",
+            "on-background": "#1c1c1a",
+            "secondary": "#775a00",
+            "surface-variant": "#e5e2de",
+            "surface-container": "#f0ede9",
+            "inverse-primary": "#ffb4a6",
+            "primary-fixed-dim": "#ffb4a6",
+            "on-secondary-fixed-variant": "#5a4400",
+            "inverse-on-surface": "#f3f0ec",
+            "surface-container-low": "#f6f3ef",
+            "primary-container": "#d83922",
+            "secondary-container": "#fccb4a",
+            "on-secondary-container": "#715600",
+            "inverse-surface": "#31302e",
+            "on-error": "#ffffff",
+            "secondary-fixed-dim": "#f0c040",
+            "surface-container-highest": "#e5e2de",
+            "on-tertiary-container": "#fbfcff",
+            "on-primary-fixed-variant": "#900e00",
+            "surface-bright": "#fcf9f5",
+            "outline-variant": "#e4beb7",
+            "on-surface": "#1c1c1a",
+            "surface-tint": "#b7210c",
+            "error": "#ba1a1a",
+            "on-secondary-fixed": "#251a00",
+            "on-primary-container": "#fffbff",
+            "secondary-fixed": "#ffdf97",
+            "background": "#fcf9f5",
+            "on-secondary": "#ffffff",
+            "surface-container-high": "#ebe8e4",
+            "surface": "#fcf9f5",
+            "on-tertiary": "#ffffff",
+            "primary": "#b41f09",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#79d1ff",
+            "error-container": "#ffdad6",
+            "tertiary-fixed": "#c3e8ff"
+          },
+          fontFamily: {
+            "headline": ["Epilogue", "sans-serif"],
+            "body": ["Manrope", "sans-serif"],
+            "label": ["Space Grotesk", "monospace"],
+            "display": ["Bebas Neue", "cursive"]
+          },
+          borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <style>
+    .grain-overlay {
+      background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDyLoLhyDM7y7v_lPKk-bqCeWmjkWt0FD3j--m1Ic5cbyU_SCbxxKwi1qFG9uvai1XN3FNmT5YPR4dYjy9MKTicmMilPATPSbJmBPAEZ_X232nKein4JCR-ljxU_jL3jVSF_NB-Za6CbgY5FI49jOMK1oyO5IY83aICb3FG0264t07X0knLqUvg3nmixNT52kgx-oA7YFHHBNWabMsqJuELctUhWyCnoPUK3FIiD2-jnoNO9yBBCvF3kx5227NuPChdwOapdXrs2O9s);
+      filter: contrast(150%) brightness(100%);
+      mix-blend-mode: multiply;
+      pointer-events: none
+    }
+
+    .text-9vw {
+      font-size: 9vw
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none
+    }
+  </style>
+  <style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body selection:bg-primary selection:text-white">
+  <!-- Grain Texture Overlay -->
+  <div class="fixed inset-0 z-[100] opacity-[0.03] pointer-events-none grain-overlay"></div>
+  <!-- Navigation (TopAppBar Prediction) -->
+  <nav
+    class="fixed top-0 w-full z-50 border-b border-outline-variant/20 bg-surface/80 backdrop-blur-xl flex justify-between items-center px-8 py-6 max-w-[1920px] mx-auto">
+    <a href="index.html" class="text-2xl font-display uppercase tracking-tight text-on-surface">WANDR</a>
+    <div class="hidden md:flex items-center space-x-8">
+      <a class="font-label text-xs tracking-widest text-primary font-bold border-b border-primary" href="index.html">[
+        EXPLORE
+        ]</a>
+      <a class="font-label text-xs tracking-widest text-on-surface opacity-70 hover:opacity-100 transition-all duration-300 hover:scale-[1.02]"
+        href="explore.html">[ PLAN ]</a>
+      <a class="font-label text-xs tracking-widest text-on-surface opacity-70 hover:opacity-100 transition-all duration-300 hover:scale-[1.02]"
+        href="deals.html">[ DEALS ]</a>
+      <a class="font-label text-xs tracking-widest text-on-surface opacity-70 hover:opacity-100 transition-all duration-300 hover:scale-[1.02]"
+        href="journal.html">[ BLOG ]</a>
+    </div>
+    <div class="flex items-center gap-6">
+      <a href="login.html"
+        class="hidden md:block font-label text-xs tracking-widest uppercase text-on-surface opacity-70 hover:opacity-100 transition-all duration-300 hover:text-primary">
+        Login
+      </a>
+      <a href="explore.html"
+        class="font-label text-xs tracking-widest uppercase bg-on-surface text-surface px-6 py-3 rounded-full hover:scale-[1.05] transition-transform duration-500 ease-out flex items-center gap-2">
+        Start Planning <span>→</span>
+      </a>
+    </div>
+  </nav>
+  <!-- Hero Section -->
+  <header class="relative min-h-screen bg-[#0D0D0D] flex flex-col items-center justify-center pt-24 overflow-hidden">
+    <!-- Parallax Background Image (Low Opacity) -->
+    <div class="absolute inset-0 opacity-20">
+      <img class="w-full h-full object-cover grayscale scale-110"
+        data-alt="Wide cinematic landscape of misty mountains and a winding road at dusk with deep shadows and soft highlights"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSFuLOWfHnd1mqD1xEbqv7ZyTAd7C0l3mfPsKdaSoSqxXilq6s-wGcCUFsp9aP_S1UBn9_peQsnaXPtVJPd6Zik0uLUmWa8qn81AMuDzxGZuJlWs8oA1yoYmwmbWztKruGUtlQlFM5vhyrzkNrumZ0Ez0AQxxD1H5yKJSG24wLLATRNpoXMAJ4kEnuDoUVuF0tWPp8MzyZf1nVhB19Yf3cSy9Re-oF8Scqti8DbjmUE-uQuBdvxHZK1Mw7XQC-kbKRFHgkdmU4mDrS" />
+    </div>
+    <div class="relative z-10 text-center px-6 max-w-[1400px] w-full">
+      <h1 class="text-white font-display text-9vw leading-[0.85] tracking-tighter uppercase mb-12">
+        PLAN YOUR<br />NEXT ESCAPE
+      </h1>
+      <div class="w-full max-w-4xl mx-auto mt-8">
+        <div
+          class="flex items-center border-[1.5px] border-[#444] bg-transparent p-2 focus-within:border-primary transition-colors group">
+          <input id="hero-search-input"
+            class="bg-transparent border-none focus:ring-0 text-white font-label text-lg tracking-widest w-full placeholder:text-gray-600 uppercase py-4 px-6"
+            placeholder="WHERE DO YOU WANT TO WANDER?" type="text" />
+          <button id="hero-search-btn"
+            class="bg-primary text-white p-4 aspect-square flex items-center justify-center hover:bg-primary-container transition-colors">
+            <span class="material-symbols-outlined">trending_flat</span>
+          </button>
+        </div>
+        <div class="mt-4 flex justify-start">
+          <span class="font-label text-[10px] text-gray-500 tracking-[0.2em] uppercase">Popular: [ ICELAND ] [ PATAGONIA
+            ] [ TOKYO ]</span>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- Trending Destinations Strip -->
+  <section class="py-24 bg-surface overflow-hidden">
+    <div class="px-8 mb-12 flex justify-between items-end">
+      <div>
+        <span class="font-label text-xs tracking-widest text-on-surface-variant uppercase">[ TRENDING NOW ]</span>
+        <h2 class="text-4xl font-display uppercase tracking-tighter mt-2">Current Obsessions</h2>
+      </div>
+      <div class="flex gap-4">
+        <button id="btn-scroll-left"
+          class="p-2 border border-outline-variant hover:border-primary transition-colors"><span
+            class="material-symbols-outlined">west</span></button>
+        <button id="btn-scroll-right"
+          class="p-2 border border-outline-variant hover:border-primary transition-colors"><span
+            class="material-symbols-outlined">east</span></button>
+      </div>
+    </div>
+    <div id="carousel-container" class="flex gap-6 overflow-x-auto no-scrollbar px-8 pb-8">
+      <!-- Card 1 -->
+      <div class="min-w-[320px] group cursor-pointer">
+        <div class="aspect-[3/4] bg-surface-container-low overflow-hidden relative border border-outline-variant">
+          <img
+            class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+            data-alt="Monochromatic brutalist architecture building in Berlin with sharp shadows and clear geometric lines"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUvV_KyGhwVqyBowCpzKdaWV48qVI-zkMjKLyAq3XKC6w0wPQsek2S3n4H7ClQXtUN2xwtHlnw6UI7Ovae4D6cofBkbTWL6TSkmSy5EB6cyOprn6w6KKPQS1nIxslLbeRYZ6J8K6geZWIyO-4ulFq3ivn97qg0M4m_QVBnanhy29nHD_byZ4_9xcdeUtBOLEQlskGB7EsnAN5Nf-VJr-KBQo4zrId7oNZ2sp0AgcRQ7byzAX4JKC9MTj5OXSvhdmQHBgm9BA0zXvit" />
+          <div class="absolute bottom-4 left-4 bg-surface px-3 py-1 font-label text-[10px] tracking-widest uppercase">
+            BERLIN, DE</div>
+        </div>
+        <h3 class="mt-4 font-headline text-lg font-semibold uppercase tracking-tight">Post-War Geometry</h3>
+      </div>
+      <!-- Card 2 -->
+      <div class="min-w-[320px] group cursor-pointer">
+        <div class="aspect-[3/4] bg-surface-container-low overflow-hidden relative border border-outline-variant">
+          <img
+            class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+            data-alt="Luxury infinity pool overlooking a tropical coastline at sunset with warm orange and pink hues"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb_xt_JxDQk_uiRAOJaChNHAaX7qQN0qZHej6cDtp3QSxV3gZ00-9fAvrKNatIMf_gXv1zrDVZVJXGJWHYko9Yuns7JeePhOi-zezGLCLX56s_d82QqamYtp_lpoCs1uKwMtyVlVvJMXfELDvarapuNlwRIRuGiwFhxT6NMzywQtWBz_CzSutpD-GFB3BGSbii97Adg12ljvknLZhggeAoHE340tCbJCkELjSb-4KqGM0uq9YCZSuportQe0He5q8eti-Wyll5pdix" />
+          <div class="absolute bottom-4 left-4 bg-surface px-3 py-1 font-label text-[10px] tracking-widest uppercase">
+            AMALFI, IT</div>
+        </div>
+        <h3 class="mt-4 font-headline text-lg font-semibold uppercase tracking-tight">The Lemon Coast</h3>
+      </div>
+      <!-- Card 3 -->
+      <div class="min-w-[320px] group cursor-pointer">
+        <div class="aspect-[3/4] bg-surface-container-low overflow-hidden relative border border-outline-variant">
+          <img
+            class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+            data-alt="Traditional Japanese temple garden in Kyoto during autumn with vibrant red maple leaves and zen gravel"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvaCxgbFwOo75THUOSH4pnUW3FxRAHJQT_fhAioc_aENmXOLMKhZzLCRWa7HGss1uEPTXvYzI6KpddE81-4XkidqBmwOZdxA0bM4mUmWLTxeJwoalV9FY58D2JeSaNM1pxpGSemukXzkVbT3gi600dTLseW7921eO0tqZP9YXaxpn6eWj50oBjehZf_jXnc8vxwP5ayiltX4wVKpuO3OGJRN763bxtBjxt0nA2JtbtME78dupuvo0YteHeL28NBdqYgXACBcSG1E1M" />
+          <div class="absolute bottom-4 left-4 bg-surface px-3 py-1 font-label text-[10px] tracking-widest uppercase">
+            KYOTO, JP</div>
+        </div>
+        <h3 class="mt-4 font-headline text-lg font-semibold uppercase tracking-tight">Zen Monologue</h3>
+      </div>
+      <!-- Card 4 -->
+      <div class="min-w-[320px] group cursor-pointer">
+        <div class="aspect-[3/4] bg-surface-container-low overflow-hidden relative border border-outline-variant">
+          <img
+            class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+            data-alt="Rugged lava field in Iceland with black volcanic rock and vibrant green moss under a moody grey sky"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOUBRvURAmW17xR2q2Ppwbo6pPbHCe7f56rD2H3rT9FxWOsiGWg016o2V9rfLCId1-ibotp1NOg8N7pJ-9ZAV22ySWlDghjSupFikBXaSxJeELdz4SOTv0JYHWztsCxhsybvqXWiOJNFXpXGUNdmk8Od_oQ2CHWqK1Si3E8gp3kjZ9rycznKqeuVxGrTMNGwzTlObAbjHL26lirarmgXQ69_r4E7hvUwnjJ505-cbSsmotTa7m1WtEv8oiHCNKdNUyxIGSiytWNolI" />
+          <div class="absolute bottom-4 left-4 bg-surface px-3 py-1 font-label text-[10px] tracking-widest uppercase">
+            REYKJAVIK, IS</div>
+        </div>
+        <h3 class="mt-4 font-headline text-lg font-semibold uppercase tracking-tight">Volcanic Silence</h3>
+      </div>
+      <!-- Card 5 -->
+      <div class="min-w-[320px] group cursor-pointer">
+        <div class="aspect-[3/4] bg-surface-container-low overflow-hidden relative border border-outline-variant">
+          <img
+            class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+            data-alt="Aerial view of granite peaks and turquoise lakes in Torres del Paine Patagonia with dramatic sunlight"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGYqi0s4iSCp8JtcViJIe2I8uSjhEc2hGo51ouOlhy2GLaCtsKkReOGdqSWOmhaXNoSF2TlQK7HtabITzVYbAOccOnW6WbEQeNzBEzWCeKaYHhWXUdD2AvZ81RRUqwq9VAzjs2cuTXL7fps2_OQOBElAekMAPio4vNyx5g-2pLKXZZmZvylym0spipljM_d5kUzftE7jpqE0kJ8ycWUDXIifQFI4DjsihmfYaJZcss1AJ71Kj7O14ooDW4qU21c0YuO7uK5p1hq6My" />
+          <div class="absolute bottom-4 left-4 bg-surface px-3 py-1 font-label text-[10px] tracking-widest uppercase">
+            PATAGONIA, AR</div>
+        </div>
+        <h3 class="mt-4 font-headline text-lg font-semibold uppercase tracking-tight">The End of World</h3>
+      </div>
+      <!-- Card 6 -->
+      <div class="min-w-[320px] group cursor-pointer">
+        <div class="aspect-[3/4] bg-surface-container-low overflow-hidden relative border border-outline-variant">
+          <img
+            class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+            data-alt="Luxury overwater bungalow in the Maldives with crystal clear shallow water and a bright blue sky"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGKUQtumR8DuDduYqDi7bgCok1QlXwuq_73C6wV5_Ze0qSoJzBI4uYeZMv_OOw8tssC7-r_jAOB4JPSpeMiuxled2rGMwg0Z-yG8_2Ea12SGlJ3Emfedg_F34wY6YrVxJd82qZ4S4jcbjaZF5hTFyXedg84OHaXB8e2hlgqjjBPx2s3LEebzXjR33nj4gQpa4zV_vo4rreYquhhbAvDlCVrpE6OPJnthiqIt2pbHVwun1WoTMBtmOjRwYyxjxhVf_1qBwZeS8jJDI8" />
+          <div class="absolute bottom-4 left-4 bg-surface px-3 py-1 font-label text-[10px] tracking-widest uppercase">
+            MALÉ, MV</div>
+        </div>
+        <h3 class="mt-4 font-headline text-lg font-semibold uppercase tracking-tight">Blue Solitude</h3>
+      </div>
+    </div>
+  </section>
+  <!-- Why Us — 3-column Feature Block -->
+  <section class="py-32 bg-[#0D0D0D] text-white">
+    <div class="max-w-[1400px] mx-auto px-8 grid grid-cols-1 md:grid-cols-3 gap-24">
+      <div class="space-y-8">
+        <span class="font-display text-8xl text-primary/40 block">01</span>
+        <div>
+          <h4 class="font-headline text-2xl uppercase font-semibold mb-4">Plan in Minutes</h4>
+          <p class="font-body text-gray-400 font-light leading-relaxed">
+            Sophisticated algorithms that understand your pace. We don't just find flights; we curate days that breathe.
+          </p>
+        </div>
+      </div>
+      <div class="space-y-8">
+        <span class="font-display text-8xl text-primary/40 block">02</span>
+        <div>
+          <h4 class="font-headline text-2xl uppercase font-semibold mb-4">AI-Suggested Routes</h4>
+          <p class="font-body text-gray-400 font-light leading-relaxed">
+            Data-driven serendipity. Our engine identifies hidden gems along your primary route, ensuring no story goes
+            untold.
+          </p>
+        </div>
+      </div>
+      <div class="space-y-8">
+        <span class="font-display text-8xl text-primary/40 block">03</span>
+        <div>
+          <h4 class="font-headline text-2xl uppercase font-semibold mb-4">Offline Access</h4>
+          <p class="font-body text-gray-400 font-light leading-relaxed">
+            Full archival control in the palm of your hand. Download interactive monograph maps that function without
+            the noise.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Featured Trip of the Week -->
+  <section class="bg-surface relative border-t border-outline-variant">
+    <div class="grid grid-cols-1 md:grid-cols-2 min-h-[707px]">
+      <div class="relative overflow-hidden group">
+        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[2s]"
+          data-alt="The Taj Mahal in India seen through a red sandstone archway at sunrise with soft golden light and morning mist"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWSB91M5xxHxcL_Px_UVhsi7ONpzhV1tLp2IUe7-vrBSgeAo5EkBAvqCzzc0OFsVpM-q5lRGUsItVOFXxFephHOjBe6w1IF5b6YbfK-Gn-XwUZI6ib8d4uMAAY_qb01bsATkJG1wFT2wrWuk1WNzAd5h-xEGz_QKGd3hiYZ9lvDFyDBSK1uwdmgupyrFEXIah5EcU-tUR9iCFYOYjXtxcQ1RKUNBa7Uy1gxKzpx4Nk08FvBChrfsoZoWlxsOq-CDF9E1y9DcgBRyFS" />
+        <div class="absolute inset-0 bg-black/10"></div>
+      </div>
+      <div class="p-12 md:p-24 flex flex-col justify-center relative">
+        <div class="absolute top-12 right-12">
+          <span class="font-label text-4xl tracking-tighter text-outline-variant">[ 004 ]</span>
+        </div>
+        <span class="font-label text-xs tracking-[0.2em] uppercase text-primary mb-6">Trip of the week</span>
+        <h2 class="font-display text-7xl uppercase leading-[0.9] tracking-tighter mb-8">Sacred Rivers &amp; Marble
+          Dreams</h2>
+        <p class="font-body text-xl text-on-surface-variant font-light mb-12 leading-relaxed max-w-lg">
+          A 14-day archival journey through the heart of the Golden Triangle. We strip away the tourist veneer to reveal
+          the raw, spiritual pulse of Northern India.
+        </p>
+        <div class="space-y-4">
+          <div class="flex items-center gap-4 py-3 border-b border-outline-variant/30">
+            <span class="font-label text-xs uppercase tracking-widest w-24 opacity-60">Duration</span>
+            <span class="font-label text-xs uppercase tracking-widest font-bold">14 DAYS</span>
+          </div>
+          <div class="flex items-center gap-4 py-3 border-b border-outline-variant/30">
+            <span class="font-label text-xs uppercase tracking-widest w-24 opacity-60">Level</span>
+            <span class="font-label text-xs uppercase tracking-widest font-bold">IMMERSIVE</span>
+          </div>
+        </div>
+        <button class="mt-12 group flex items-center gap-4">
+          <span
+            class="font-label text-sm tracking-[0.2em] uppercase underline underline-offset-8 decoration-primary decoration-2 group-hover:text-primary transition-colors">VIEW
+            MONOGRAPH</span>
+          <span
+            class="material-symbols-outlined text-primary group-hover:translate-x-2 transition-transform">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+  </section>
+  <!-- Reviews / Field Reports -->
+  <section class="py-24 bg-surface border-t border-outline-variant overflow-hidden">
+    <div class="px-8 mb-16 text-center">
+      <span class="font-label text-xs tracking-widest text-on-surface-variant uppercase">[ FIELD REPORTS ]</span>
+      <h2 class="text-5xl font-display uppercase tracking-tighter mt-4">Voices from the Archive</h2>
+    </div>
+    <div class="max-w-[1400px] mx-auto px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Review 1 -->
+      <div class="p-8 border border-outline-variant bg-surface-container-low relative group hover:border-primary transition-colors">
+        <span class="material-symbols-outlined text-4xl text-primary/20 absolute top-6 right-6">format_quote</span>
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white font-display text-xl">M</div>
+          <div>
+            <h4 class="font-headline text-lg uppercase font-semibold tracking-tight">Manoj K.</h4>
+            <span class="font-label text-[10px] tracking-widest text-on-surface-variant uppercase">Kyoto Monograph</span>
+          </div>
+        </div>
+        <p class="font-body text-sm leading-relaxed text-on-surface opacity-80">
+          "WANDR completely redefined how I experience travel. The offline monograph kept me focused on the zen gardens of Kyoto without the distraction of a glowing screen. An absolute masterpiece of a platform."
+        </p>
+      </div>
+      <!-- Review 2 -->
+      <div class="p-8 border border-outline-variant bg-surface-container-low relative group hover:border-primary transition-colors">
+        <span class="material-symbols-outlined text-4xl text-primary/20 absolute top-6 right-6">format_quote</span>
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-12 h-12 rounded-full bg-secondary flex items-center justify-center text-white font-display text-xl">L</div>
+          <div>
+            <h4 class="font-headline text-lg uppercase font-semibold tracking-tight">Lakshman S.</h4>
+            <span class="font-label text-[10px] tracking-widest text-on-surface-variant uppercase">Patagonia Expedition</span>
+          </div>
+        </div>
+        <p class="font-body text-sm leading-relaxed text-on-surface opacity-80">
+          "The AI routing suggested a hidden glacier path I would have never found on my own. The dark-mode itinerary builder is not just a tool; it's a prelude to the journey itself."
+        </p>
+      </div>
+      <!-- Review 3 -->
+      <div class="p-8 border border-outline-variant bg-surface-container-low relative group hover:border-primary transition-colors">
+        <span class="material-symbols-outlined text-4xl text-primary/20 absolute top-6 right-6">format_quote</span>
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-12 h-12 rounded-full bg-tertiary flex items-center justify-center text-white font-display text-xl">A</div>
+          <div>
+            <h4 class="font-headline text-lg uppercase font-semibold tracking-tight">Aisha M.</h4>
+            <span class="font-label text-[10px] tracking-widest text-on-surface-variant uppercase">Amalfi Coast</span>
+          </div>
+        </div>
+        <p class="font-body text-sm leading-relaxed text-on-surface opacity-80">
+          "Booking through WANDR was seamless. Every hotel and restaurant recommendation felt highly curated. I felt less like a tourist and more like an invited guest."
+        </p>
+      </div>
+    </div>
+  </section>
+  <!-- Newsletter CTA Strip -->
+  <section class="py-24 bg-surface-container-low border-t border-outline-variant">
+    <div class="max-w-[1400px] mx-auto px-8 text-center">
+      <h2 class="font-display text-5xl md:text-7xl uppercase tracking-tighter mb-12">Archive your journey before it
+        starts.</h2>
+      <div class="max-w-2xl mx-auto flex flex-col md:flex-row gap-4 items-center">
+        <input
+          class="w-full bg-surface border border-outline-variant focus:border-primary focus:ring-0 px-8 py-5 font-label text-xs tracking-widest uppercase"
+          placeholder="YOUR EMAIL ADDRESS" type="email" />
+        <button
+          class="w-full md:w-auto bg-primary text-white font-label text-xs tracking-widest uppercase px-12 py-5 rounded-full hover:bg-primary-container transition-all whitespace-nowrap">
+          Join the Circle
+        </button>
+      </div>
+      <p class="mt-8 font-label text-[10px] tracking-widest text-on-surface-variant opacity-60 uppercase">
+        Monthly dispatches from the edge of the world. No spam. Only soul.
+      </p>
+    </div>
+  </section>
+  <!-- Footer -->
+  <footer class="bg-[#0D0D0D] text-white pt-24 pb-12 border-t border-[#444]/20">
+    <div class="max-w-[1920px] mx-auto px-12 grid grid-cols-1 md:grid-cols-3 gap-16 mb-24">
+      <div class="space-y-8">
+        <div class="font-display text-5xl uppercase tracking-tight">WANDR</div>
+        <p class="font-body text-sm font-light text-gray-500 leading-relaxed max-w-xs">
+          A travel monograph platform for those who view the world as a library of experiences, not a list of
+          attractions.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-8">
+        <div class="flex flex-col space-y-4">
+          <span class="font-label text-[10px] tracking-widest text-primary uppercase">DIRECTORY</span>
+          <a class="font-label text-xs tracking-widest uppercase opacity-60 hover:opacity-100 hover:text-primary transition-all underline underline-offset-4 decoration-transparent hover:decoration-primary"
+            href="#">Archive</a>
+          <a class="font-label text-xs tracking-widest uppercase opacity-60 hover:opacity-100 hover:text-primary transition-all underline underline-offset-4 decoration-transparent hover:decoration-primary"
+            href="#">Journal</a>
+          <a class="font-label text-xs tracking-widest uppercase opacity-60 hover:opacity-100 hover:text-primary transition-all underline underline-offset-4 decoration-transparent hover:decoration-primary"
+            href="#">Contact</a>
+        </div>
+        <div class="flex flex-col space-y-4">
+          <span class="font-label text-[10px] tracking-widest text-primary uppercase">LEGAL</span>
+          <a class="font-label text-xs tracking-widest uppercase opacity-60 hover:opacity-100 hover:text-primary transition-all underline underline-offset-4 decoration-transparent hover:decoration-primary"
+            href="#">Privacy</a>
+          <a class="font-label text-xs tracking-widest uppercase opacity-60 hover:opacity-100 hover:text-primary transition-all underline underline-offset-4 decoration-transparent hover:decoration-primary"
+            href="#">Terms</a>
+          <a class="font-label text-xs tracking-widest uppercase opacity-60 hover:opacity-100 hover:text-primary transition-all underline underline-offset-4 decoration-transparent hover:decoration-primary"
+            href="#">Cookies</a>
+        </div>
+      </div>
+      <div class="flex flex-col justify-end items-start md:items-end">
+        <div class="flex gap-6 mb-8">
+          <a class="opacity-60 hover:opacity-100 transition-opacity" href="#"><span
+              class="material-symbols-outlined">public</span></a>
+          <a class="opacity-60 hover:opacity-100 transition-opacity" href="#"><span
+              class="material-symbols-outlined">camera</span></a>
+          <a class="opacity-60 hover:opacity-100 transition-opacity" href="#"><span
+              class="material-symbols-outlined">alternate_email</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="px-12 pt-8 border-t border-[#444]/20 flex justify-between items-center">
+      <span class="font-mono text-[10px] text-gray-600 uppercase tracking-widest">© 2024 WANDR TRAVEL MONOGRAPH</span>
+      <span class="font-mono text-[10px] text-gray-600 uppercase tracking-widest">LAT: 51.5074 N, LONG: 0.1278 W</span>
+    </div>
+  </footer>
+  <script src="wandr (1).js" defer></script>
+</body>
+
+</html>

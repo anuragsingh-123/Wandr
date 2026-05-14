@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>WANDR | Contact</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Epilogue:wght@400;700&amp;family=Manrope:wght@300;400&amp;family=Space+Grotesk:wght@300;500;700&amp;family=DM+Sans:wght@300;400&amp;family=DM+Mono&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-tertiary-fixed": "#001e2c",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#007da8",
+                        "tertiary": "#006386",
+                        "on-primary-fixed": "#3f0300",
+                        "on-tertiary-fixed-variant": "#004c68",
+                        "outline": "#8f706a",
+                        "surface-dim": "#dcdad6",
+                        "primary-fixed": "#ffdad4",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#5b403b",
+                        "on-background": "#1c1c1a",
+                        "secondary": "#775a00",
+                        "surface-variant": "#e5e2de",
+                        "surface-container": "#f0ede9",
+                        "inverse-primary": "#ffb4a6",
+                        "primary-fixed-dim": "#ffb4a6",
+                        "on-secondary-fixed-variant": "#5a4400",
+                        "inverse-on-surface": "#f3f0ec",
+                        "surface-container-low": "#f6f3ef",
+                        "primary-container": "#d83922",
+                        "secondary-container": "#fccb4a",
+                        "on-secondary-container": "#715600",
+                        "inverse-surface": "#31302e",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#f0c040",
+                        "surface-container-highest": "#e5e2de",
+                        "on-tertiary-container": "#fbfcff",
+                        "on-primary-fixed-variant": "#900e00",
+                        "surface-bright": "#fcf9f5",
+                        "outline-variant": "#e4beb7",
+                        "on-surface": "#1c1c1a",
+                        "surface-tint": "#b7210c",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#251a00",
+                        "on-primary-container": "#fffbff",
+                        "secondary-fixed": "#ffdf97",
+                        "background": "#fcf9f5",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#ebe8e4",
+                        "surface": "#fcf9f5",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#b41f09",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#79d1ff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#c3e8ff"
+                    },
+                    fontFamily: {
+                        "headline": ["Bebas Neue"],
+                        "title": ["Epilogue"],
+                        "body": ["DM Sans"],
+                        "label": ["Space Grotesk"],
+                        "mono": ["DM Mono"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .kinetic-editorial-border {
+            border-bottom: 1.5px solid #e4beb7;
+        }
+
+        .kinetic-editorial-border:focus-within {
+            border-bottom: 1.5px solid #b41f09;
+        }
+
+        input,
+        textarea {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding-left: 0 !important;
+            outline: none !important;
+        }
+
+        .magnetic-button {
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .magnetic-button:hover {
+            transform: scale(1.02);
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface selection:bg-primary selection:text-white font-body min-h-screen">
+    <!-- TopAppBar -->
+    <header
+        class="fixed top-0 w-full z-50 border-b border-[#e4beb7]/20 bg-[#fcf9f5]/80 backdrop-blur-xl flex justify-between items-center px-8 py-6 max-w-[1920px] mx-auto">
+        <div class="flex items-center gap-4">
+            <span class="material-symbols-outlined text-on-surface cursor-pointer" data-icon="menu">menu</span>
+            <a href="index.html" class="text-2xl font-['Bebas_Neue'] tracking-tight text-[#111111]">WANDR</a>
+        </div>
+        <nav class="hidden md:flex items-center space-x-12">
+            <a class="font-['Space_Grotesk'] text-xs tracking-widest uppercase text-[#111111] opacity-70 hover:opacity-100 transition-all duration-300"
+                href="index.html">[ EXPLORE ]</a>
+            <a class="font-['Space_Grotesk'] text-xs tracking-widest uppercase text-[#111111] opacity-70 hover:opacity-100 transition-all duration-300"
+                href="explore.html">[ PLAN ]</a>
+            <a class="font-['Space_Grotesk'] text-xs tracking-widest uppercase text-[#111111] opacity-70 hover:opacity-100 transition-all duration-300 text-[#E8452C] font-bold border-b border-[#E8452C]"
+                href="contact.html">[ CONTACT ]</a>
+        </nav>
+        <a href="explore.html"
+            class="font-['Space_Grotesk'] text-xs tracking-widest uppercase text-[#111111] hover:scale-[1.02] transition-all duration-300 flex items-center">
+            Start Planning →
+        </a>
+    </header>
+    <main class="pt-32 pb-24 px-8 md:px-24 max-w-[1920px] mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+            <!-- Left Column: Content & Form -->
+            <div class="lg:col-span-6 space-y-12">
+                <section>
+                    <span class="font-label text-xs tracking-[0.2em] text-primary block mb-6">[ CONTACT ]</span>
+                    <h1 class="font-headline text-8xl md:text-9xl leading-[0.85] tracking-tighter uppercase mb-8">
+                        GET IN<br />TOUCH
+                    </h1>
+                    <p class="font-body text-lg text-on-surface-variant max-w-md leading-relaxed">
+                        Whether you're looking for an untracked trail in the Dolomites or a hidden ryokan in Kyoto, our
+                        monographers are ready to assist.
+                    </p>
+                </section>
+                <form class="space-y-12 max-w-xl">
+                    <div class="kinetic-editorial-border py-4 group">
+                        <label
+                            class="font-label text-[10px] tracking-widest uppercase opacity-60 group-focus-within:text-primary transition-colors">Full
+                            Name</label>
+                        <input class="w-full font-body text-xl py-2" placeholder="Your Name" type="text" />
+                    </div>
+                    <div class="kinetic-editorial-border py-4 group">
+                        <label
+                            class="font-label text-[10px] tracking-widest uppercase opacity-60 group-focus-within:text-primary transition-colors">Email
+                            Address</label>
+                        <input class="w-full font-body text-xl py-2" placeholder="hello@example.com" type="email" />
+                    </div>
+                    <div class="kinetic-editorial-border py-4 group">
+                        <label
+                            class="font-label text-[10px] tracking-widest uppercase opacity-60 group-focus-within:text-primary transition-colors">Message</label>
+                        <textarea class="w-full font-body text-xl py-2 resize-none"
+                            placeholder="How can we help you wander?" rows="4"></textarea>
+                    </div>
+                    <div class="pt-8">
+                        <button
+                            class="magnetic-button bg-primary-container text-on-primary-container font-label text-sm uppercase tracking-widest px-10 py-5 rounded-full inline-flex items-center gap-4 hover:shadow-xl transition-all"
+                            type="submit">
+                            Send Message
+                            <span class="material-symbols-outlined" data-icon="arrow_right_alt">arrow_right_alt</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <!-- Right Column: Visual Map & Location -->
+            <div class="lg:col-span-6 flex flex-col gap-12 sticky top-32">
+                <div
+                    class="relative w-full aspect-[4/5] bg-surface-container-low overflow-hidden rounded-none border border-outline-variant/30 flex items-center justify-center p-8 group">
+                    <!-- Abstract World Map Visual -->
+                    <div
+                        class="absolute inset-0 opacity-10 bg-[radial-gradient(#b41f09_1px,transparent_1px)] [background-size:20px_20px]">
+                    </div>
+                    <div class="relative w-full h-full flex items-center justify-center">
+                        <!-- SVG Map Element -->
+                        <svg class="w-full h-auto text-outline/30 fill-current" viewbox="0 0 1000 600">
+                            <path d="M150,150 Q300,100 450,200 T850,150 M100,450 Q250,550 500,450 T900,500" fill="none"
+                                stroke="currentColor" stroke-width="0.5"></path>
+                            <circle class="fill-primary animate-pulse" cx="480" cy="220" r="4"></circle>
+                            <circle class="stroke-primary fill-none opacity-20" cx="480" cy="220" r="12"></circle>
+                        </svg>
+                        <!-- Floating Location Detail -->
+                        <div
+                            class="absolute bottom-12 left-12 bg-surface p-6 border border-outline-variant shadow-sm max-w-xs transition-transform group-hover:-translate-y-2">
+                            <span class="font-label text-[10px] tracking-widest text-primary block mb-2">[ HQ LOCATION
+                                ]</span>
+                            <h3 class="font-title text-2xl font-bold mb-4">REYKJAVÍK, IS</h3>
+                            <p class="font-mono text-[10px] uppercase tracking-tighter opacity-60 leading-relaxed">
+                                Laugavegur 12, 101<br />
+                                +354 555 0199<br />
+                                monograph@wandr.com
+                            </p>
+                        </div>
+                    </div>
+                    <img alt="Minimalist topographic map detail with a single red location pin in Iceland"
+                        class="hidden" data-location="Reykjavik"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIRUsAYpmCUU5eIH98hQ2mG7uyKKsrBrlTqDLiFCIqvc2V1YEJpj4ukO425ysHkNv20CNGluhmzNBYP1czHijIW166lZitRasZd8aDFeiP4SGiEMN3e3fTnU3xb4vqSQMG6dSklpLQpSJ92tllF2jiiJNDaSpoVZeqEyN4D6lWe37ZQkGFk4zJiZXl1-S-I8SCEsG5gN2sHlHKb-DKP5-X6mZMmd73yJ9q2XMl9mSYHwaO3osm57lMgjK3h9kmKjtrzcF5CNpInw8y" />
+                </div>
+                <!-- Secondary Info Grid -->
+                <div class="grid grid-cols-2 gap-8 border-t border-outline-variant pt-8">
+                    <div>
+                        <span class="font-label text-[10px] tracking-widest text-primary block mb-2">[ PRESS ]</span>
+                        <p class="font-body text-sm">media@wandr.travel</p>
+                    </div>
+                    <div>
+                        <span class="font-label text-[10px] tracking-widest text-primary block mb-2">[ CAREERS ]</span>
+                        <p class="font-body text-sm">join@wandr.travel</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer
+        class="w-full bg-[#f0ede9] text-[#111111] border-t border-[#e4beb7] grid grid-cols-1 md:grid-cols-3 gap-12 px-12 py-24 max-w-[1920px] mx-auto">
+        <div class="space-y-8">
+            <span class="font-['Bebas_Neue'] text-3xl">WANDR</span>
+            <p class="font-body text-sm opacity-60 leading-relaxed max-w-xs">
+                A digital monograph dedicated to the art of precise travel and tectonic discovery.
+            </p>
+        </div>
+        <div class="flex flex-col space-y-4">
+            <span class="font-label text-xs tracking-widest mb-2">ARCHIVAL LINKS</span>
+            <div class="flex flex-col space-y-2">
+                <a class="font-['Space_Grotesk'] uppercase text-sm tracking-widest opacity-60 hover:opacity-100 hover:text-[#E8452C] transition-all"
+                    href="#">Journal</a>
+                <a class="font-['Space_Grotesk'] uppercase text-sm tracking-widest opacity-60 hover:opacity-100 hover:text-[#E8452C] transition-all"
+                    href="#">Archive</a>
+                <a class="font-['Space_Grotesk'] uppercase text-sm tracking-widest opacity-60 hover:opacity-100 hover:text-[#E8452C] transition-all"
+                    href="#">Terms</a>
+            </div>
+        </div>
+        <div class="space-y-8">
+            <span class="font-label text-xs tracking-widest block">SOCIAL MONOGRAPH</span>
+            <div class="flex flex-wrap gap-4">
+                <a class="font-mono text-xs opacity-60 hover:opacity-100 transition-opacity" href="#">[ INSTAGRAM ]</a>
+                <a class="font-mono text-xs opacity-60 hover:opacity-100 transition-opacity" href="#">[ TWITTER ]</a>
+                <a class="font-mono text-xs opacity-60 hover:opacity-100 transition-opacity" href="#">[ YOUTUBE ]</a>
+            </div>
+            <div class="pt-8">
+                <p class="font-mono text-[10px] opacity-40">© 2024 WANDR TRAVEL MONOGRAPH</p>
+            </div>
+        </div>
+    </footer>
+    <script src="wandr (1).js" defer></script>
+</body>
+
+</html>

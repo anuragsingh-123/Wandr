@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>WANDR TRAVEL MONOGRAPH | THE JOURNAL</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Epilogue:wght@300;400;700&amp;family=Manrope:wght@300;400;500&amp;family=Space+Grotesk:wght@300;500;700&amp;family=DM+Mono&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-tertiary-fixed": "#001e2c",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#007da8",
+                        "tertiary": "#006386",
+                        "on-primary-fixed": "#3f0300",
+                        "on-tertiary-fixed-variant": "#004c68",
+                        "outline": "#8f706a",
+                        "surface-dim": "#dcdad6",
+                        "primary-fixed": "#ffdad4",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#5b403b",
+                        "on-background": "#1c1c1a",
+                        "secondary": "#775a00",
+                        "surface-variant": "#e5e2de",
+                        "surface-container": "#f0ede9",
+                        "inverse-primary": "#ffb4a6",
+                        "primary-fixed-dim": "#ffb4a6",
+                        "on-secondary-fixed-variant": "#5a4400",
+                        "inverse-on-surface": "#f3f0ec",
+                        "surface-container-low": "#f6f3ef",
+                        "primary-container": "#d83922",
+                        "secondary-container": "#fccb4a",
+                        "on-secondary-container": "#715600",
+                        "inverse-surface": "#31302e",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#f0c040",
+                        "surface-container-highest": "#e5e2de",
+                        "on-tertiary-container": "#fbfcff",
+                        "on-primary-fixed-variant": "#900e00",
+                        "surface-bright": "#fcf9f5",
+                        "outline-variant": "#e4beb7",
+                        "on-surface": "#1c1c1a",
+                        "surface-tint": "#b7210c",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#251a00",
+                        "on-primary-container": "#fffbff",
+                        "secondary-fixed": "#ffdf97",
+                        "background": "#fcf9f5",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#ebe8e4",
+                        "surface": "#fcf9f5",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#b41f09",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#79d1ff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#c3e8ff"
+                    },
+                    fontFamily: {
+                        "headline": ["Epilogue"],
+                        "body": ["Manrope"],
+                        "label": ["Space Grotesk"],
+                        "display": ["Bebas Neue"],
+                        "mono": ["DM Mono"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .magnetic-cta:hover {
+            transform: scale(1.02);
+        }
+
+        .underline-expand {
+            position: relative;
+        }
+
+        .underline-expand::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 50%;
+            background-color: #b41f09;
+            transition: all 0.3s ease;
+        }
+
+        .underline-expand:hover::after {
+            width: 100%;
+            left: 0;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface selection:bg-primary selection:text-white antialiased">
+    <!-- TopAppBar -->
+    <header
+        class="fixed top-0 w-full z-50 border-b border-outline-variant/20 bg-[#fcf9f5]/80 backdrop-blur-xl transition-all duration-300">
+        <div class="flex justify-between items-center px-8 py-6 max-w-[1920px] mx-auto">
+            <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined text-on-surface cursor-pointer" data-icon="menu">menu</span>
+                <a href="index.html" class="text-2xl font-display tracking-tight text-on-surface">WANDR</a>
+            </div>
+            <nav class="hidden md:flex gap-12">
+                <a class="font-label text-xs tracking-widest uppercase text-on-surface opacity-70 hover:opacity-100 transition-all duration-300"
+                    href="index.html">[ EXPLORE ]</a>
+                <a class="font-label text-xs tracking-widest uppercase text-on-surface opacity-70 hover:opacity-100 transition-all duration-300"
+                    href="explore.html">[ PLAN ]</a>
+                <a class="font-label text-xs tracking-widest uppercase text-on-surface opacity-70 hover:opacity-100 transition-all duration-300"
+                    href="deals.html">[ DEALS ]</a>
+                <a class="font-label text-xs tracking-widest uppercase text-primary font-bold border-b border-primary"
+                    href="journal.html">[ BLOG ]</a>
+            </nav>
+            <a href="explore.html"
+                class="font-label text-xs tracking-widest uppercase text-on-surface bg-transparent border border-outline-variant px-6 py-2 rounded-full hover:bg-on-surface hover:text-surface transition-all duration-500 ease-out flex items-center">
+                Start Planning →
+            </a>
+        </div>
+    </header>
+    <main class="pt-32 pb-24">
+        <!-- Section Header -->
+        <section class="max-w-[1920px] mx-auto px-8 md:px-12 mb-16">
+            <div class="flex flex-col gap-4">
+                <span class="font-label text-xs tracking-[0.12em] text-on-surface-variant uppercase">[ THE JOURNAL
+                    ]</span>
+                <h1 class="font-display text-7xl md:text-9xl uppercase tracking-tighter leading-none text-on-surface">
+                    TRAVEL INSIGHTS</h1>
+            </div>
+        </section>
+        <!-- Featured Post: Full Width -->
+        <section class="max-w-[1920px] mx-auto px-8 md:px-12 mb-24">
+            <article
+                class="group relative grid grid-cols-1 lg:grid-cols-12 gap-0 border border-outline-variant overflow-hidden">
+                <div class="lg:col-span-8 overflow-hidden h-[500px] md:h-[700px]">
+                    <img alt="Featured story hero"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        data-alt="stunning wide angle shot of a wooden boat on a turquoise mountain lake at dawn with misty peaks in the background"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9oKvDQPWLNV5be80kcAsxzUS9FFWEcepsGQjus4MXeWfBzSoYFnl_qtW2qtSoV-f0B3toC1L3eFCrLr4HyzfcTeMF01_tXp-q0iVYMJ3IHa7u3toKstwtAszMkzdiLWFdN5Vry7Sr4aBmh0hTtY4XlwDNmYRrJwt1Nuu5C7w2eNRG3LNpf-eVqrEgqZHZBpujxarKsDbe4SaKbThgDZt5c61w1m-jcMqMfJ5IP0lK95CLlDBekhmFbhd00yfSUttqRLbKJinuaMxX" />
+                </div>
+                <div
+                    class="lg:col-span-4 bg-surface-container-low p-8 md:p-12 flex flex-col justify-between border-l border-outline-variant">
+                    <div class="space-y-6">
+                        <div class="font-mono text-xs text-on-surface-variant opacity-60">FEATURED ENTRY — APR 2026
+                        </div>
+                        <h2
+                            class="font-headline text-4xl md:text-5xl font-bold leading-tight text-on-surface uppercase tracking-tight">
+                            The Silent Architecture of Northern Norway
+                        </h2>
+                        <p class="font-body text-lg text-on-surface-variant leading-relaxed font-light">
+                            Exploring the minimalist shelters and rugged coastlines where modern design meets the raw,
+                            unyielding power of the Arctic Circle.
+                        </p>
+                    </div>
+                    <div class="pt-12">
+                        <a class="inline-flex items-center gap-2 font-label text-sm tracking-widest uppercase text-primary font-bold underline-expand"
+                            href="#">
+                            Read Monograph →
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </section>
+        <!-- Post Grid -->
+        <section class="max-w-[1920px] mx-auto px-8 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <!-- Post 1 -->
+                <article class="flex flex-col space-y-6">
+                    <div class="aspect-[4/5] w-full overflow-hidden border border-outline-variant">
+                        <img alt="Post Image"
+                            class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                            data-alt="narrow sun-drenched cobblestone street in Paris with classic beige stone buildings and small cafe tables"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfonLEa-kbHHqiFZjFs8zjdBaaDKxrT7-W6CYpAGAotp5bA3In4XF3Cfl2UY-aqFslBX2vJRKn_VZPJV0UvI1E9xsf9YZJshmN5EIoILMaF_AfMY6hGZpa6Zo_dNppir4wS7yRbUmToHzD-IiiCfDla5VgbTh0v8Vo6WTeul3KPXYBtlAtHfXKIh1CSjrPDLGe3dd53EOn1PLW6NUe5Kdd_hBGftOCiM0Ig_RnPI61wAWWawPiRLBVJJJTc4u71KZ73iduliqJQJXK" />
+                    </div>
+                    <div class="space-y-4">
+                        <span class="font-mono text-[10px] text-primary tracking-widest">[ APR 2026 ]</span>
+                        <h3 class="font-headline text-2xl font-bold uppercase tracking-tight leading-tight">The
+                            Cartography of Parisian Cafés</h3>
+                        <p class="font-body text-sm text-on-surface-variant line-clamp-2 font-light">A technical guide
+                            to navigating the left bank’s historic literary haunts and modern espresso bars.</p>
+                        <a class="inline-block font-label text-xs tracking-widest uppercase text-on-surface border-b border-primary py-1"
+                            href="#">Read More →</a>
+                    </div>
+                </article>
+                <!-- Post 2 -->
+                <article class="flex flex-col space-y-6">
+                    <div class="aspect-[4/5] w-full overflow-hidden border border-outline-variant">
+                        <img alt="Post Image"
+                            class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                            data-alt="overhead view of a vibrant japanese food market with stalls selling fresh produce and neon signs"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUsHCKh0HzgAOmDsMP85ruXl6JlS3YbQMgVDMZPgTnSgyCBxpZBvYqfd-ZCekqWGzQjKNs5COFxTqNsCWoVQZzZhapu38GpotMAy6kAq4j0fkXp3rfJMNfGiWOzggTp69any45_MaUwbJtZ-hscZcgWDIzcDA5iaM8j24rMCr0NI_I01GfYyRPPJ8YLojMlTU8l0RGP3TnmGzb4RNIH5IrINncpTEGRDgbSeLr4J4HXWJbn2d5yH8QLpmrFjw5USs2-xZI2OkQCHSx" />
+                    </div>
+                    <div class="space-y-4">
+                        <span class="font-mono text-[10px] text-primary tracking-widest">[ MAR 2026 ]</span>
+                        <h3 class="font-headline text-2xl font-bold uppercase tracking-tight leading-tight">Ritual and
+                            Steel in Kyoto</h3>
+                        <p class="font-body text-sm text-on-surface-variant line-clamp-2 font-light">From traditional
+                            smithing to the digital hum of modern Shijo-dori: finding balance in the old capital.</p>
+                        <a class="inline-block font-label text-xs tracking-widest uppercase text-on-surface border-b border-primary py-1"
+                            href="#">Read More →</a>
+                    </div>
+                </article>
+                <!-- Post 3 -->
+                <article class="flex flex-col space-y-6">
+                    <div class="aspect-[4/5] w-full overflow-hidden border border-outline-variant">
+                        <img alt="Post Image"
+                            class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                            data-alt="modern minimalist architecture in Venice featuring clean white lines against a deep blue sky"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPfJJE2Km2gprwx9PMTkY0z3lzv4MZMTAs0VJs2rtAMz2Gov3n_Q8mBDNRQnoLGXoElvOx72sIRQG0EhbFMjO8hKfv2yHsOjbXeFdZGI-JZkjru2sAQ63BWX2iyNe9BldV5rDExieWkvnlJI_SiVOxlZ52XFsEXdP22aTdwSfyzUEUsYJnSWE-dBKp3ydJvgMsQlkTPi2eSZn7Fx-tw6FtUIKahix8Tm7LDOmGquIDXRqeHOCYQTLZ2fXxoAY0S1xEsNMH0N2XSeDC" />
+                    </div>
+                    <div class="space-y-4">
+                        <span class="font-mono text-[10px] text-primary tracking-widest">[ FEB 2026 ]</span>
+                        <h3 class="font-headline text-2xl font-bold uppercase tracking-tight leading-tight">Venice: The
+                            Floating Brutalist</h3>
+                        <p class="font-body text-sm text-on-surface-variant line-clamp-2 font-light">Rediscovering the
+                            concrete legacy of Carlo Scarpa among the baroque marble of the lagoon city.</p>
+                        <a class="inline-block font-label text-xs tracking-widest uppercase text-on-surface border-b border-primary py-1"
+                            href="#">Read More →</a>
+                    </div>
+                </article>
+                <!-- Post 4 -->
+                <article class="flex flex-col space-y-6">
+                    <div class="aspect-[4/5] w-full overflow-hidden border border-outline-variant">
+                        <img alt="Post Image"
+                            class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                            data-alt="sunset over the desert dunes of Morocco with long shadows and warm orange light on the sand"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5BzhFsE1WdIK3-_NCsT6_zLWr0GU3Pnl5wxcDSofVyv5EmIoGdnCRWL-dIGH6SIRikUxJLeHcIUDxsHUDF2aewu_oN3_NoRvtQO6BiCX2jYh-1agjcY2MZ_2P7cphGsV84t7YzFHMS4Xt-N6sZP_bZoZXyiJaAjnqYVmn0ErzTivcdBb7oIX55KO3ya7jVQh_EySR5zatpciug-0i3WOTZ767XvKrgT9Ce-WdkQePZTeGZeL4td6bfRQMXVb66h8ZGEDGjccC_HZn" />
+                    </div>
+                    <div class="space-y-4">
+                        <span class="font-mono text-[10px] text-primary tracking-widest">[ JAN 2026 ]</span>
+                        <h3 class="font-headline text-2xl font-bold uppercase tracking-tight leading-tight">The Geometry
+                            of Dust</h3>
+                        <p class="font-body text-sm text-on-surface-variant line-clamp-2 font-light">Documenting the
+                            shifting patterns of the Sahara and the nomadic architecture of the Atlas foothills.</p>
+                        <a class="inline-block font-label text-xs tracking-widest uppercase text-on-surface border-b border-primary py-1"
+                            href="#">Read More →</a>
+                    </div>
+                </article>
+                <!-- Post 5 -->
+                <article class="flex flex-col space-y-6">
+                    <div class="aspect-[4/5] w-full overflow-hidden border border-outline-variant">
+                        <img alt="Post Image"
+                            class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                            data-alt="foggy morning in a dense redwood forest with beams of light piercing through the canopy"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTMmq7Ah18YDGZnZhANlYwAtE-RXr9aFFdtIGXovm7yjLKHgJmuD7oM_uDwDq1GzGXHyftO-Bt4Xw9llE9qToQCX3wSCFH8JTCHZgJavVcC84qHzxLD0L9EUtuZ45ITGioOejiVAfVfZjIzGtC0L7c0RLdT4uJRDp08s-r7E88bd0yIf7bF-CyZsoX9SGAK_Hk91QWLw32VO5I1gQkPH-OXJXRmNs84BZ_lOxko_n6C6TBWVN0hSmnVYWN7qZ3-GQZqllm_sO7ZY4O" />
+                    </div>
+                    <div class="space-y-4">
+                        <span class="font-mono text-[10px] text-primary tracking-widest">[ DEC 2025 ]</span>
+                        <h3 class="font-headline text-2xl font-bold uppercase tracking-tight leading-tight">Vertical
+                            Silence</h3>
+                        <p class="font-body text-sm text-on-surface-variant line-clamp-2 font-light">Inside the redwood
+                            cathedrals of the Pacific Northwest and the art of disconnection.</p>
+                        <a class="inline-block font-label text-xs tracking-widest uppercase text-on-surface border-b border-primary py-1"
+                            href="#">Read More →</a>
+                    </div>
+                </article>
+                <!-- Post 6 -->
+                <article class="flex flex-col space-y-6">
+                    <div class="aspect-[4/5] w-full overflow-hidden border border-outline-variant">
+                        <img alt="Post Image"
+                            class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                            data-alt="abstract architectural detail of a skyscraper in Dubai reflecting the evening lights"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAep4CtcrDltClvGBgek4vNQOMSrStarzDSS4MoOS1OGxdp2l7Qr9s-jciEDrwqB4k8miD4X4U4aG9yr-eUvisNuFhQ-LhJIdfmiDEqtMFVvbeQsyFLgqJ1lGIwwtgzC2wXDWEvLnBkLAwgGi_DASJ_hf1TFmqj9hlYbHpxt8h-uvhQkiqCKIYl5ATdvuwO41I8v05aqpTpF3UET4TvpBzA5ZSORlGzFI6Sp4bx0m2G-zdRju9O8zQOK3MIujFOSM3-BwXVWv-Msq5x" />
+                    </div>
+                    <div class="space-y-4">
+                        <span class="font-mono text-[10px] text-primary tracking-widest">[ NOV 2025 ]</span>
+                        <h3 class="font-headline text-2xl font-bold uppercase tracking-tight leading-tight">Mirage and
+                            Metropole</h3>
+                        <p class="font-body text-sm text-on-surface-variant line-clamp-2 font-light">Analyzing the
+                            hyper-growth of desert cities and the sustainability of glass in the sun.</p>
+                        <a class="inline-block font-label text-xs tracking-widest uppercase text-on-surface border-b border-primary py-1"
+                            href="#">Read More →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <!-- Newsletter / CTA -->
+        <section class="max-w-[1920px] mx-auto px-8 md:px-12 mt-32">
+            <div
+                class="bg-surface-container py-24 px-8 md:px-24 flex flex-col items-center text-center space-y-10 border border-outline-variant">
+                <span class="font-label text-xs tracking-[0.2em] text-primary uppercase">CURATED PERSPECTIVES</span>
+                <h2 class="font-display text-5xl md:text-7xl uppercase tracking-tighter max-w-2xl leading-none">
+                    Subscribe to the Weekly Monograph</h2>
+                <div class="w-full max-w-md flex flex-col gap-4">
+                    <input
+                        class="bg-transparent border-b border-outline text-center font-label text-sm uppercase py-4 focus:border-primary focus:ring-0 transition-colors placeholder:opacity-30"
+                        placeholder="EMAIL ADDRESS" type="email" />
+                    <button
+                        class="bg-primary text-white font-label text-xs tracking-widest uppercase py-6 px-12 rounded-full magnetic-cta transition-transform duration-500 ease-out">Join
+                        the Archives</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-surface-container-high text-on-surface border-t border-outline-variant mt-24">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 px-12 py-24 max-w-[1920px] mx-auto">
+            <div class="space-y-8">
+                <span class="font-display text-3xl text-on-surface">WANDR</span>
+                <p class="font-body text-sm text-on-surface-variant font-light max-w-xs leading-relaxed">
+                    A digital travel monograph dedicated to the technical precision of exploration and the beauty of the
+                    unknown.
+                </p>
+                <div class="font-mono text-[10px] uppercase opacity-50">© 2024 WANDR TRAVEL MONOGRAPH</div>
+            </div>
+            <div class="flex flex-col space-y-4">
+                <span class="font-label text-xs tracking-widest uppercase mb-4 opacity-40">NAVIGATION</span>
+                <a class="font-label text-sm uppercase tracking-widest hover:text-primary transition-colors"
+                    href="#">Archive</a>
+                <a class="font-label text-sm uppercase tracking-widest hover:text-primary transition-colors underline underline-offset-4"
+                    href="#">Journal</a>
+                <a class="font-label text-sm uppercase tracking-widest hover:text-primary transition-colors"
+                    href="#">Contact</a>
+                <a class="font-label text-sm uppercase tracking-widest hover:text-primary transition-colors"
+                    href="#">Terms</a>
+            </div>
+            <div class="flex flex-col space-y-4">
+                <span class="font-label text-xs tracking-widest uppercase mb-4 opacity-40">CONNECT</span>
+                <div class="flex gap-6">
+                    <a class="font-label text-xs tracking-widest uppercase hover:text-primary transition-colors underline-expand"
+                        href="#">INSTAGRAM</a>
+                    <a class="font-label text-xs tracking-widest uppercase hover:text-primary transition-colors underline-expand"
+                        href="#">VIMEO</a>
+                    <a class="font-label text-xs tracking-widest uppercase hover:text-primary transition-colors underline-expand"
+                        href="#">ARENA</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="wandr (1).js" defer></script>
+</body>
+
+</html>

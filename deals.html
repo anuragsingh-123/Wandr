@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>WANDR | EXCLUSIVE ESCAPES</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Epilogue:wght@300;400;700&amp;family=Manrope:wght@300;400;600&amp;family=Space+Grotesk:wght@300;500;700&amp;family=DM+Mono:wght@400;500&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Icons -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-tertiary-fixed": "#001e2c",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#007da8",
+                        "tertiary": "#006386",
+                        "on-primary-fixed": "#3f0300",
+                        "on-tertiary-fixed-variant": "#004c68",
+                        "outline": "#8f706a",
+                        "surface-dim": "#dcdad6",
+                        "primary-fixed": "#ffdad4",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#5b403b",
+                        "on-background": "#1c1c1a",
+                        "secondary": "#775a00",
+                        "surface-variant": "#e5e2de",
+                        "surface-container": "#f0ede9",
+                        "inverse-primary": "#ffb4a6",
+                        "primary-fixed-dim": "#ffb4a6",
+                        "on-secondary-fixed-variant": "#5a4400",
+                        "inverse-on-surface": "#f3f0ec",
+                        "surface-container-low": "#f6f3ef",
+                        "primary-container": "#d83922",
+                        "secondary-container": "#fccb4a",
+                        "on-secondary-container": "#715600",
+                        "inverse-surface": "#31302e",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#f0c040",
+                        "surface-container-highest": "#e5e2de",
+                        "on-tertiary-container": "#fbfcff",
+                        "on-primary-fixed-variant": "#900e00",
+                        "surface-bright": "#fcf9f5",
+                        "outline-variant": "#e4beb7",
+                        "on-surface": "#1c1c1a",
+                        "surface-tint": "#b7210c",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#251a00",
+                        "on-primary-container": "#fffbff",
+                        "secondary-fixed": "#ffdf97",
+                        "background": "#fcf9f5",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#ebe8e4",
+                        "surface": "#fcf9f5",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#b41f09",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#79d1ff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#c3e8ff",
+                        "wandr-red": "#E8452C",
+                        "wandr-ink": "#0D0D0D"
+                    },
+                    fontFamily: {
+                        "headline": ["Epilogue", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"],
+                        "label": ["Space Grotesk", "sans-serif"],
+                        "display": ["Bebas Neue", "sans-serif"],
+                        "mono": ["DM Mono", "monospace"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px", "none": "0px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+        }
+
+        .grain-overlay {
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBFy22sQOSg3fR93lyh8Ybg5X_mMzMUSES2T5noqSa5-DbJcqMGLWqwEmc7-csnl2fHtDACc43IyN8dXDPEVJQIT69oj98gATTTI0mf2o43jxOlRkvrgq2APgOY41ARbykxBLUZsTwiaeu_927wR1Y-qIBuWHxHXpE-rFO6eigKJLtSt638orweOVNO-NUAWo--1hIIC8uH62cZhrpt5_Bri1H-6yaBaNFdyBSOrKknuOsyMBudnW7C7MdrutM6AoxUzlDpNqaAq5-l);
+            opacity: 0.15;
+            pointer-events: none
+        }
+
+        .magnetic-hover:hover {
+            transform: scale(1.02);
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1)
+        }
+
+        .editorial-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-surface font-body text-on-surface selection:bg-primary-container selection:text-white">
+    <!-- Grain Texture Overlay -->
+    <div class="fixed inset-0 z-[100] grain-overlay pointer-events-none"></div>
+    <!-- TopAppBar -->
+    <nav
+        class="fixed top-0 w-full z-50 border-b border-[#e4beb7]/20 bg-[#fcf9f5]/80 dark:bg-[#0D0D0D]/80 backdrop-blur-xl">
+        <div class="flex justify-between items-center px-8 py-6 max-w-[1920px] mx-auto">
+            <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined text-on-surface" data-icon="menu">menu</span>
+                <a href="index.html" class="text-2xl font-['Bebas_Neue'] tracking-tight text-[#111111] dark:text-[#fcf9f5]">WANDR</a>
+            </div>
+            <div class="hidden md:flex gap-12 items-center">
+                <a class="font-['Space_Grotesk'] text-xs tracking-widest uppercase text-[#111111] dark:text-[#fcf9f5] opacity-70 hover:opacity-100 transition-all duration-300"
+                    href="index.html">[ EXPLORE ]</a>
+                <a class="font-['Space_Grotesk'] text-xs tracking-widest uppercase text-[#111111] dark:text-[#fcf9f5] opacity-70 hover:opacity-100 transition-all duration-300"
+                    href="explore.html">[ PLAN ]</a>
+                <a class="font-['Space_Grotesk'] text-xs tracking-widest uppercase text-[#E8452C] font-bold border-b border-[#E8452C]"
+                    href="deals.html">[ DEALS ]</a>
+                <a class="font-['Space_Grotesk'] text-xs tracking-widest uppercase text-[#111111] dark:text-[#fcf9f5] opacity-70 hover:opacity-100 transition-all duration-300"
+                    href="journal.html">[ BLOG ]</a>
+            </div>
+            <a href="explore.html"
+                class="bg-primary px-6 py-2 rounded-full text-white font-['Space_Grotesk'] text-xs tracking-widest uppercase hover:scale-[1.02] transition-transform duration-500 ease-out flex items-center">
+                Start Planning →
+            </a>
+        </div>
+    </nav>
+    <!-- Hero Section (Dark) -->
+    <header
+        class="bg-wandr-ink min-h-[751px] pt-32 pb-20 flex flex-col justify-center items-center relative overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-40">
+            <img class="w-full h-full object-cover grayscale"
+                data-alt="atmospheric black and white cinematic landscape of high mountain peaks shrouded in dramatic mist and clouds"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGLxc1cNGIOZj7ozWFKFkS4PIcJzDgrYdieDa-tuVG0pZk_qXhJZjtSmerOFghU3iUiQlCYQ2AZlszpoMmEib5SMUyeIpw87T3D48wdJ9vQCf7nb1Y7mCBuIMy4U0y4yN4kniU82eyvyMW4TIbaxY2KdrlF8aD-ihQ7LiXB_JjoVc2b7LWlmP76ljxCTooS014pBmwMvD8wqggVPLKAIvYbnZqjJLpclF_QXKNIT6AteQIUXfv4vml2wrOBBjNbvflwdRMpI3cb9rm" />
+        </div>
+        <div class="z-10 text-center px-4 max-w-5xl">
+            <span class="font-label text-sm tracking-[0.2em] text-wandr-red uppercase mb-4 block">[ DEALS ]</span>
+            <h1 class="font-display text-[12vw] md:text-[150px] text-white leading-[0.85] tracking-tighter uppercase">
+                EXCLUSIVE<br />ESCAPES
+            </h1>
+            <div
+                class="mt-16 border-y border-white/10 py-12 flex flex-col md:flex-row items-center justify-between gap-12">
+                <div class="text-left max-w-sm">
+                    <p class="font-mono text-[10px] text-white/50 tracking-[0.15em] mb-2 uppercase">FEATURED ROUTE</p>
+                    <p class="font-headline text-2xl text-white uppercase">Tokyo // Kyoto Express</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <p class="font-mono text-[10px] text-white/50 tracking-[0.15em] mb-4 uppercase">OFFER TERMINATES IN
+                    </p>
+                    <div class="font-mono text-4xl md:text-6xl text-wandr-red flex gap-6">
+                        <div class="flex flex-col items-center"><span>02</span><span
+                                class="text-[8px] text-white/40 tracking-widest">HR</span></div>
+                        <span class="animate-pulse">:</span>
+                        <div class="flex flex-col items-center"><span>44</span><span
+                                class="text-[8px] text-white/40 tracking-widest">MIN</span></div>
+                        <span class="animate-pulse">:</span>
+                        <div class="flex flex-col items-center"><span>19</span><span
+                                class="text-[8px] text-white/40 tracking-widest">SEC</span></div>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <p class="font-mono text-[10px] text-white/50 tracking-[0.15em] mb-2 uppercase">CURATED RATE</p>
+                    <p class="font-display text-4xl text-white">$1,190 <span
+                            class="text-xs font-mono align-top text-wandr-red">PP</span></p>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Main Content Section -->
+    <main class="max-w-[1920px] mx-auto px-8 md:px-16 py-24 bg-surface">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row justify-between items-baseline mb-20 gap-8">
+            <div class="max-w-xl">
+                <h2 class="font-display text-6xl md:text-8xl tracking-tight leading-none mb-6">UNBEATABLE<br />PASSAGES.
+                </h2>
+                <p class="font-body text-lg text-on-surface-variant font-light leading-relaxed">
+                    A selection of meticulously vetted travel windows. High frequency routes, low frequency pricing.
+                    Archival quality service for the modern nomad.
+                </p>
+            </div>
+            <div class="flex gap-4">
+                <button
+                    class="border border-outline-variant px-8 py-3 font-label text-[10px] tracking-widest uppercase magnetic-hover">ALL
+                    OFFERS</button>
+                <button
+                    class="border border-outline-variant px-8 py-3 font-label text-[10px] tracking-widest uppercase magnetic-hover">FLIGHTS</button>
+                <button
+                    class="border border-outline-variant px-8 py-3 font-label text-[10px] tracking-widest uppercase bg-wandr-ink text-white">LODGING</button>
+            </div>
+        </div>
+        <!-- Deal Card Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-24 gap-x-12">
+            <!-- Deal 1 -->
+            <article class="group">
+                <div
+                    class="relative overflow-hidden mb-8 aspect-[4/5] bg-surface-container-low border border-outline-variant">
+                    <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+                        data-alt="dramatic vertical shot of the eiffel tower at dawn with Parisian rooftops in the foreground under soft hazy light"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfTgrP8OWKNhEuxB2FditXfugFPchNOE0BfNDaxBWg82U0BCc05_8Jf8XYMC16hry5d8BoJLEJncjmOnqUZndKRNKv4AeA_UW0JT4YoLupQTp1rh316caR_15oCxnjbrtfy6VfN-x5hZ8WGfuspnk-AJs_rdkP47GZQzUiKqnh98_5QF1-zstLzKz2V4CDSal92mNvrPouGcDPzoRYCf7yPWCe8iVTpHoNn6STY1ntqPYLLsiieMQBQekTBUV037aX-tMMZ12XRjG3" />
+                    <div
+                        class="absolute top-4 left-4 bg-wandr-red text-white font-mono text-[10px] px-3 py-1 tracking-widest uppercase">
+                        $489 SINGLE WAY
+                    </div>
+                </div>
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <span class="font-mono text-[10px] text-on-surface-variant uppercase tracking-widest">[ PARIS,
+                            FR ]</span>
+                        <h3 class="font-headline text-3xl mt-2 uppercase font-bold tracking-tight">Hôtel de Crillon</h3>
+                    </div>
+                    <span class="material-symbols-outlined text-3xl" data-icon="flight_takeoff">flight_takeoff</span>
+                </div>
+                <div class="h-[1px] w-full bg-outline-variant mb-6"></div>
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm text-wandr-red"
+                            data-icon="schedule">schedule</span>
+                        <span class="font-mono text-xs tracking-tighter uppercase text-on-surface">Expires in
+                            08:22:12</span>
+                    </div>
+                    <a class="font-label text-xs uppercase tracking-widest border-b border-on-surface hover:text-wandr-red hover:border-wandr-red transition-colors"
+                        href="#">Book passage</a>
+                </div>
+            </article>
+            <!-- Deal 2 -->
+            <article class="group">
+                <div
+                    class="relative overflow-hidden mb-8 aspect-[4/5] bg-surface-container-low border border-outline-variant">
+                    <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+                        data-alt="serene morning view of traditional wooden pagodas in Kyoto surrounded by lush autumn maple leaves in vibrant red"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuALHmmD79jTIFkA-0ogwcEIjUBUTK3hPhNFbyJ2E4MfdvkZDGaKWTIqm9XWFHHed404D8h_UBM3zB7bxKMx-m5C1AO-FL7-7rATcR47rGSUE8DirtcsrU3no3IQ5N_C6cAFjV7dL_8DObmANVPlVh3EiujRnDzPmvoC_vdENVpcXFs3dNPuA45EpXQn9Z077n3tZU6r1b-CZwY7LA5UHNY6Slc35SpVOT6b_AbofXuBagmp-w4WYDccg843mtb3ovU48DnHuQf4UxfF" />
+                    <div
+                        class="absolute top-4 left-4 bg-wandr-red text-white font-mono text-[10px] px-3 py-1 tracking-widest uppercase">
+                        -40% PRE-SEASON
+                    </div>
+                </div>
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <span class="font-mono text-[10px] text-on-surface-variant uppercase tracking-widest">[ KYOTO,
+                            JP ]</span>
+                        <h3 class="font-headline text-3xl mt-2 uppercase font-bold tracking-tight">Aman Kyoto</h3>
+                    </div>
+                    <span class="material-symbols-outlined text-3xl" data-icon="hotel">hotel</span>
+                </div>
+                <div class="h-[1px] w-full bg-outline-variant mb-6"></div>
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm text-wandr-red"
+                            data-icon="schedule">schedule</span>
+                        <span class="font-mono text-xs tracking-tighter uppercase text-on-surface">Expires in
+                            14:15:05</span>
+                    </div>
+                    <a class="font-label text-xs uppercase tracking-widest border-b border-on-surface hover:text-wandr-red hover:border-wandr-red transition-colors"
+                        href="#">View details</a>
+                </div>
+            </article>
+            <!-- Deal 3 -->
+            <article class="group">
+                <div
+                    class="relative overflow-hidden mb-8 aspect-[4/5] bg-surface-container-low border border-outline-variant">
+                    <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+                        data-alt="stark geometric white architecture of a boutique hotel in Santorini against the deep blue Aegean Sea at noon"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCS4-oNFTtS239WN8eKT7yUTlls8WlhUZPF8wA6GTQyytLa_T9Um5r1-qmdqI9cW5xS_xe7eBxWZF0k_xt-vq2iz_eqjviFfXcU4fncMDXAARjwjOGU9SHiwH7w68mtRvHUzA1ZaqCGWd6qteb6nhR7BsImqEPRGPJikAaIcsOYfhCom9yfgqvhsEtW5FmNEI7dErCHHVuzniiaNZkv4Lq7WNdKMAse9E_cgJNnFOiykr0tQRl5VX-LVIBKtamvkt5gL8M1tLNpfYTg" />
+                    <div
+                        class="absolute top-4 left-4 bg-wandr-red text-white font-mono text-[10px] px-3 py-1 tracking-widest uppercase">
+                        MEMBER EXCLUSIVE
+                    </div>
+                </div>
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <span class="font-mono text-[10px] text-on-surface-variant uppercase tracking-widest">[ OIA, GR
+                            ]</span>
+                        <h3 class="font-headline text-3xl mt-2 uppercase font-bold tracking-tight">Canaves Oia</h3>
+                    </div>
+                    <span class="material-symbols-outlined text-3xl" data-icon="apartment">apartment</span>
+                </div>
+                <div class="h-[1px] w-full bg-outline-variant mb-6"></div>
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm text-wandr-red"
+                            data-icon="schedule">schedule</span>
+                        <span class="font-mono text-xs tracking-tighter uppercase text-on-surface">Expires in
+                            02:44:19</span>
+                    </div>
+                    <a class="font-label text-xs uppercase tracking-widest border-b border-on-surface hover:text-wandr-red hover:border-wandr-red transition-colors"
+                        href="#">Claim deal</a>
+                </div>
+            </article>
+            <!-- Large Asymmetric Banner / Secondary Grid Block -->
+            <div
+                class="col-span-1 lg:col-span-2 bg-surface-container border border-outline-variant p-12 flex flex-col justify-between">
+                <div>
+                    <span class="font-label text-[10px] tracking-[0.2em] text-wandr-red uppercase mb-4 block">PARTNER
+                        SPOTLIGHT</span>
+                    <h4 class="font-display text-5xl mb-6">CATHAY PACIFIC FIRST CLASS</h4>
+                    <p class="font-body text-lg text-on-surface-variant max-w-lg mb-8 leading-relaxed">
+                        Upgrade your trans-pacific journey with archival pricing. For the next 48 hours, first-class
+                        cabins to Hong Kong are available at business-tier rates.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-8 items-center border-t border-outline-variant pt-8">
+                    <div class="flex flex-col">
+                        <span
+                            class="font-mono text-[8px] text-on-surface-variant tracking-widest mb-1 uppercase">FROM</span>
+                        <span class="font-headline text-2xl uppercase">NYC / SFO / LAX</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span
+                            class="font-mono text-[8px] text-on-surface-variant tracking-widest mb-1 uppercase">STARTING
+                            AT</span>
+                        <span class="font-display text-3xl">$4,200 <span class="font-mono text-xs">RT</span></span>
+                    </div>
+                    <button
+                        class="ml-auto bg-wandr-ink text-white px-10 py-4 font-label text-xs tracking-widest uppercase magnetic-hover">RESERVE
+                        SUITE</button>
+                </div>
+            </div>
+            <!-- Single Editorial Post-it -->
+            <div
+                class="col-span-1 border border-outline-variant p-12 flex flex-col justify-center text-center group hover:bg-wandr-red transition-colors duration-500">
+                <span class="font-display text-6xl group-hover:text-white transition-colors">JOIN THE MONOGRAPH</span>
+                <p
+                    class="font-mono text-[10px] tracking-widest uppercase mt-6 group-hover:text-white transition-colors">
+                    Member-only pricing delivered weekly</p>
+                <div class="mt-8 relative">
+                    <input
+                        class="w-full bg-transparent border-b border-outline-variant py-4 px-0 font-label text-[10px] tracking-widest focus:outline-none focus:border-wandr-ink group-hover:placeholder-white group-hover:text-white group-hover:border-white transition-colors"
+                        placeholder="YOUR EMAIL ADDRESS" type="email" />
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-[#f0ede9] dark:bg-[#0D0D0D] w-full border-t border-[#e4beb7]">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 px-12 py-24 max-w-[1920px] mx-auto">
+            <div class="space-y-6">
+                <h2 class="font-['Bebas_Neue'] text-3xl text-[#111111] dark:text-[#fcf9f5]">WANDR</h2>
+                <p class="font-mono text-[10px] text-on-surface-variant tracking-widest leading-loose uppercase">
+                    © 2024 WANDR TRAVEL MONOGRAPH<br />
+                    CURATED IN LONDON / NEW YORK<br />
+                    ALL RIGHTS RESERVED.
+                </p>
+            </div>
+            <div class="flex flex-col gap-4">
+                <p class="font-mono text-[10px] tracking-widest uppercase mb-4">NAVIGATE</p>
+                <a class="font-['Space_Grotesk'] uppercase text-sm tracking-widest opacity-60 hover:opacity-100 hover:text-[#E8452C] transition-colors"
+                    href="#">Archive</a>
+                <a class="font-['Space_Grotesk'] uppercase text-sm tracking-widest opacity-60 hover:opacity-100 hover:text-[#E8452C] transition-colors"
+                    href="#">Journal</a>
+                <a class="font-['Space_Grotesk'] uppercase text-sm tracking-widest opacity-60 hover:opacity-100 hover:text-[#E8452C] transition-colors"
+                    href="#">Contact</a>
+                <a class="font-['Space_Grotesk'] uppercase text-sm tracking-widest opacity-60 hover:opacity-100 hover:text-[#E8452C] transition-colors"
+                    href="#">Terms</a>
+            </div>
+            <div class="flex flex-col gap-4 items-end justify-end">
+                <p class="font-mono text-[10px] text-on-surface-variant tracking-widest uppercase">SOCIAL CHANNELS</p>
+                <div class="flex gap-6 mt-2">
+                    <span class="material-symbols-outlined cursor-pointer hover:text-wandr-red transition-colors"
+                        data-icon="alternate_email">alternate_email</span>
+                    <span class="material-symbols-outlined cursor-pointer hover:text-wandr-red transition-colors"
+                        data-icon="photo_camera">photo_camera</span>
+                    <span class="material-symbols-outlined cursor-pointer hover:text-wandr-red transition-colors"
+                        data-icon="terminal">terminal</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- FAB Suppression (Per instruction) -->
+    <script src="wandr (1).js" defer></script>
+</body>
+
+</html>
